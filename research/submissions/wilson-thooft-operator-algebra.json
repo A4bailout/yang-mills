@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Wilson-'t Hooft operator algebra: unitary electric and magnetic operators, exact commutation phase, sector shifting, and no common eigenvector when they link",
+  "claim": "For ZMod N lattice gauge theory on a finite graph (finite sites V, finite links E with source and target maps s t) and a unit-valued character chi of ZMod N, define the Wilson (electric) operator wilson chi a on complex wavefunctions over link configurations U : E -> ZMod N by multiplication by chi of the intersection pairing pair a U = sum over e of a e * U e, and the 't Hooft (magnetic, disorder) operator thooft b by shifting configurations, (thooft b f) U = f (U + b). Both families satisfy the group laws in a and in b with inverses at -a and -b, both are unitary for the counting inner product on the finite configuration space, and they obey the exact commutation relation thooft b after wilson chi a equals chi (pair a b) times wilson chi a after thooft b. Consequently a 't Hooft operator shifts Wilson eigenvalues by the inverse phase, and if chi (pair a b) is not 1 then a nonzero wavefunction cannot be a common eigenvector of the two operators. Both operators preserve the gauge-invariant (physical) subspace, the Wilson operator under the closedness condition div s t a = 0, proved through the discrete divergence identity pair a (d gamma) = sum over v of div s t a v * gamma v.",
+  "novelty": "First Wilson-'t Hooft operator algebra, disorder-operator or electric-magnetic commutation result on this track. Credited pr-15 treats the classical centre twist of configurations and a selection rule for an abstract twist-invariant functional; its limitations state the Haar/Wilson Gibbs measure is not constructed and it says nothing about spontaneous breaking, deconfinement or area-law confinement, and it defines no magnetic operator on wavefunctions. Credited pr-41 constructs finite-group Gibbs states and Elitzur's theorem at the level of expectations, with no operator algebra. Credited pr-51 proves electric-flux conservation for divergence-free character fields, and its limitations state it does not prove the transfer matrix is block-diagonal in flux sectors as an operator; it has no 't Hooft shift, no commutation phase and no sector-shifting statement. Searches of the credited ledger and all open and merged research PRs find no disorder operator, no 't Hooft operator, no Wilson-loop algebra and no commutation relation (the only 't Hooft hit is pr-15 citing the 1978 paper for centre symmetry). The contribution is the formalization for an arbitrary finite graph: unitary electric and magnetic operator families, the exact intersection-pairing phase, eigenvalue shifting, the no-common-eigenvector obstruction, and preservation of the physical subspace via the divergence identity. No priority for Wilson loops, 't Hooft loops or their commutation relation is claimed.",
+  "prior_art": [
+    {
+      "reference": "Wilson, Confinement of quarks, Physical Review D 10, 2445 (1974)",
+      "relationship": "Lattice gauge links, plaquettes and Wilson loops; classical prior art."
+    },
+    {
+      "reference": "'t Hooft, On the phase transition towards permanent quark confinement, Nuclear Physics B 138, 1 (1978)",
+      "relationship": "Electric and magnetic loop operators, their commutation relation and the confinement diagnostics built on it; formalized here in finite abelian form, not claimed as discovery."
+    },
+    {
+      "reference": "Kogut, An introduction to lattice gauge theory and spin systems, Reviews of Modern Physics 51, 659 (1979)",
+      "relationship": "Hamiltonian lattice gauge theory and the physical (gauge-invariant) subspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/15",
+      "relationship": "Credited centre symmetry: classical centre twist, Polyakov-loop covariance and selection rule; no magnetic operator on wavefunctions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem; expectation-level, no operator algebra."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Credited electric-flux conservation for character fields; flux labels, explicitly not an operator block-diagonalization, and no 't Hooft shift."
+    }
+  ],
+  "research_direction": "Electric-magnetic operator route: Wilson-'t Hooft commutation for centre-sector shifting and flux-sector decomposition",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of lattice gauge links and Wilson loops.",
+        "priority_evidence": "1974 journal publication."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(78)90153-0",
+        "title": "On the phase transition towards permanent quark confinement",
+        "authors": [
+          "Gerard 't Hooft"
+        ],
+        "relationship": "Electric and magnetic loop operators and their commutation relation.",
+        "priority_evidence": "1978 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and open and merged research PRs on this track, found operator-algebra ground untouched (pr-15 is a classical configuration twist, pr-41 expectation-level, pr-51 flux labels with operator block-diagonalization explicitly not proved), verified the operators in Python for ZMod N with N = 2, 3, 4, 5 on random small graphs (group laws, inverses, unitarity, the commutation phase, the divergence identity, preservation of gauge-invariant wavefunctions, and eigenvalue shifting on delta wavefunctions), and proved the Lean statement by pairing bilinearity, reindexing the configuration sum by the shift, and a double-sum swap for the divergence identity. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wilson-thooft-operator-algebra.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/wilson-thooft-operator-algebra.json --lean. The selected theorem is WilsonTHooft.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical Wilson loop, 't Hooft loop and commutation relation are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Finite abelian gauge group ZMod N and a supplied unit-valued character chi only: the character is assumed, not constructed from roots of unity, and there is no nonabelian centre, no SU(N) or U(1) statement and no continuum limit. The electric current a and magnetic shift b are assignments on the links of an abstract finite graph, with closedness of a expressed as div s t a = 0; they are not identified with literal loops on a periodic torus or a dual lattice, and no linking number is computed from geometry. No Hamiltonian, transfer matrix, area law, disorder-parameter expectation or confinement consequence is claimed. Definitions are restated locally rather than imported from pr-15, pr-41 or pr-51, so reuse is by statement compatibility, not by dependency."
+}
