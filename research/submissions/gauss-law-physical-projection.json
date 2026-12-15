@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gauss-law projection onto the physical subspace: gauge-group averaging is the orthogonal projection onto gauge-invariant wavefunctions",
+  "claim": "For a finite lattice (finite site type V, finite link type E with source and target maps s t) and a finite gauge group G, with gauge transformations gamma : V -> G acting on link configurations U : E -> G by (gamma . U) e = gamma (t e) * U e * (gamma (s e))^-1, the averaging operator proj f U = (1/|V -> G|) * sum over gamma of f (gamma . U) on complex wavefunctions f over configurations is the orthogonal projection onto the gauge-invariant (physical, Gauss-law) subspace. The action laws hold; proj f is gauge invariant; proj fixes every invariant wavefunction; proj is idempotent; its range is exactly the invariant wavefunctions; it is self-adjoint for the counting inner product on the finite configuration space; the residual f - proj f is orthogonal to proj f; and the norm splits by Pythagoras, inner f f = inner (proj f) (proj f) + inner (f - proj f) (f - proj f).",
+  "novelty": "First physical-subspace / Gauss-law projection result on this track. Credited pr-10 (foundations) lists the quantum theory as untreated: no Haar/Gibbs measure, reflection positivity, transfer matrix or mass gap; pr-41 (Elitzur) averages over local gauge rotations at one site inside a Gibbs expectation and does not construct the projection onto invariant wavefunctions; pr-52 uses gauge averaging inside a positivity proof for the transfer kernel, with no range, idempotence, self-adjointness or orthogonal-decomposition statement. Checked live 2026-12-14 against all 85 open and merged yang-mills PRs and the research tree (103 paths): title and search-API scans for gauss, projection, physical subspace, averaging and orthogonal projection return only this PR plus pr-51 (integrated flux conservation for character fields) and our pr-80, credited 300 and merged 2026-12-14, which is the Wilson-'t Hooft operator algebra on wavefunctions with no averaging operator, range characterisation or orthogonal decomposition. The contribution is the formalization for an arbitrary finite lattice and finite gauge group: explicit averaging operator, exact range characterization, self-adjointness by the double-sum reindexing, and the Pythagorean split. No priority for group averaging or the Gauss law itself is claimed.",
+  "prior_art": [
+    {
+      "reference": "Wilson, Confinement of quarks, Physical Review D 10, 2445 (1974)",
+      "relationship": "Lattice gauge links and gauge transformations; classical prior art."
+    },
+    {
+      "reference": "Kogut, An introduction to lattice gauge theory and spin systems, Reviews of Modern Physics 51, 659 (1979)",
+      "relationship": "Hamiltonian lattice gauge theory, Gauss law and the physical (gauge-invariant) subspace; formalized here in finite form, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice foundations: plaquette holonomy and gauge invariance; its limitations list the quantum theory as untreated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur's theorem; single-site gauge averaging inside an expectation, no projection operator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/51",
+      "relationship": "Credited flux conservation for character fields (integrated lattice Gauss law); a different Gauss statement, about transfer-kernel modes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited Osterwalder-Seiler reflection positivity; gauge averaging used inside the kernel proof, no projection characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300 and merged 2026-12-14; electric/magnetic operator commutation on wavefunctions, no Gauss-law averaging projection or range characterisation."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: Gauss-law projection for physical-state counting, transfer-matrix restriction and electric-flux sectors",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of lattice gauge links and gauge transformations.",
+        "priority_evidence": "1974 journal publication."
+      },
+      {
+        "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+        "title": "An introduction to lattice gauge theory and spin systems",
+        "authors": [
+          "John B. Kogut"
+        ],
+        "relationship": "Hamiltonian formulation, Gauss law and physical subspace.",
+        "priority_evidence": "1979 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and all 85 open and merged research PRs on this track (rechecked live 2026-12-14), found physical-subspace projection ground untouched (pr-10 lists the quantum theory as untreated; pr-41 and pr-52 use gauge averaging only inside other arguments), verified the averaging operator in Python for the symmetric group S3 on two- and three-site lattices (action laws, invariance, idempotence, self-adjointness, orthogonality and Pythagoras on random complex wavefunctions, and the delta-function orbit average), and proved the Lean statement by reindexing the gauge sum by right multiplication and inversion and the configuration sum by the gauge action. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gauss-law-physical-projection.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/gauss-law-physical-projection.json --lean. The selected theorem is GaussProj.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical Gauss law, group averaging and lattice conventions are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Finite lattice and finite gauge group only: for compact Lie groups (U(1), SU(N)) the Haar integral over gauge transformations, its invariance and integrability are not formalized, and there is no continuum limit. The configuration space is the full link-configuration space of an abstract finite graph (source and target maps), not a specific periodic lattice, and no transfer matrix, Hamiltonian, electric-field operator or mass-gap consequence is claimed. Definitions are restated locally rather than imported from pr-10, pr-41 or pr-52, so reuse is by statement compatibility, not by dependency."
+}
