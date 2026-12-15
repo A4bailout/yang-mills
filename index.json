@@ -20,11 +20,20 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-77-6ce6cfece06c-3da6c7447b73",
+        "status": "settled",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "100",
+        "allocations": [],
+        "reason": "No verified direct dependency; the unused reserve returns to the result's contributor."
+      },
       "dependencies": [],
       "report": "reports/pr-77-6ce6cfece06c-3da6c7447b73.json",
       "run": "https://github.com/MuncleUscles/yang-mills/actions/runs/49487762430",
-      "updatedAt": "2026-12-15T07:39:25.635Z",
+      "updatedAt": "2026-12-15T07:39:30.346Z",
       "commentId": 7727135098,
       "needsResume": true
     },
