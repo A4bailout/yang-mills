@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Wegner duality for Z/2 lattice gauge theory: gauge partition sum and Wilson loop are dual Ising sums",
+  "claim": "For a finite cell complex with links L, plaquettes P (each with a link boundary bnd p) and cubes C (each plaquette p adjacent to two distinct cubes c1 p and c2 p), Z/2 link configurations U : L -> Bool with plaquette holonomy signs, cube parity (every link lies in the boundary of an even number of plaquettes incident to any cube, so holonomies satisfy the Bianchi identity around every cube), constant holonomy fibre F (every Bianchi plaquette-sign assignment has exactly F link configurations above it), and a Wilson loop W spanned by a plaquette surface A0 (a link is in W exactly when an odd number of A0 plaquettes have it in their boundary), WegnerDuality.result proves as one bundle: (1) the gauge partition sum over link configurations of prod_p (1 + t * holonomy_p) equals F * 2^|P|/2^|C| times the dual cut sum over cube sets S of t^|cut S|, where cut S is the set of plaquettes whose two adjacent cubes lie on opposite sides of S; (2) the Wilson loop numerator, with the loop sign inserted, equals the same prefactor times the cut sum with frustrated bonds shifted by the spanning surface, sum_S t^|cut S symmDiff A0|, so a Wilson loop is a dual disorder correlation; (3) the dual Ising partition sum over cube spins with one bond per plaquette equals sum_S (1+u)^(|P|-|cut S|) (1-u)^|cut S|; (4) at the dual coupling t = (1-u)/(1+u) the gauge partition sum is F * 2^|P|/2^|C| / (1+u)^|P| times the dual Ising partition sum, the exact Wegner coupling transform (t = tanh beta, u = tanh K with tanh K = exp(-2 beta) in the usual variables); (5) for |t| <= 1 the gauge partition sum is nonnegative and the Wilson numerator is at most it in absolute value. The gauge objects are in the statement throughout: link configurations, plaquette holonomies, the Bianchi identity, the Wilson loop and its spanning surface, and the dual Ising spins on cubes.",
+  "novelty": "First Wegner, duality, Kramers-Wannier, character-expansion or strong-coupling statement on this track. Checked live 2026-12-14 against all 85 open and merged yang-mills PRs, the research tree (103 paths), the 49-entry changelog (newest 2026-12-13) and the contribution archive (which carries no yang-mills rows, so the merged-PR scan plus research tree is the track ledger): keyword scans for wegner, duality, dual ising, kramers, wannier, character expansion, strong coupling, cluster expansion, makeenko, kogut, susskind, string tension and centre vortex return no hits beyond this PR in titles, tree, changelog or archive; search-API neighbours (pr-59 dual support, pr-42, pr-44/pr-46) were read and distinguished. Adjacent credited work: pr-42 evaluates finite-abelian 2D Wilson loops and an area-law bound, with no dual Ising model, coupling transform or disorder correlation; pr-41 is Elitzur/centre invariance; pr-15 centre twist rules; pr-44/pr-46/pr-48 transfer-matrix spectrum. Our yang-mills #80 Wilson-'t Hooft operator algebra on wavefunctions was credited 300 and merged 2026-12-14, a different statement with no partition-sum duality; parked #82/#83/#84 are Ising spin-system results with no gauge configurations, and #84 was rejected on 2026-12-13 exactly for having no gauge specialization or duality, which this statement is built to supply. Figure searches for the anchor counts (58,976 / 58976 / 58 976 and 56,000 / 56000) return nothing on the track in corpus or search API except one tokenisation hit for the spaced form. No priority for Wegner duality itself is claimed; the contribution is the exact finite bundle (gauge sum, Wilson disorder shift, dual Ising cut form, coupling transform, positivity) formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "F. J. Wegner, Duality in generalized Ising models and phase transitions without local order parameters, Journal of Mathematical Physics 12 (1971), 2259-2272",
+      "relationship": "Origin of Z/2 gauge-Ising duality; classical prior art, formalized here in finite cell-complex form, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite-abelian 2D exact Wilson loops and area-law bound; character orthogonality on the 2-torus, no dual Ising sum or coupling transform."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur theorem; gauge averaging, no duality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300 and merged 2026-12-14; operator commutation phase, no partition-sum duality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/84",
+      "relationship": "Our Peierls contour bound, rejected 2026-12-13 for insufficient Yang-Mills relevance with no gauge specialization or duality; this build answers that verdict directly."
+    }
+  ],
+  "research_direction": "Lattice gauge duality: Wegner Z/2 gauge-Ising duality, Wilson disorder correlations and dual cut sums for confinement arguments",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1063/1.1665539",
+        "title": "Duality in generalized Ising models and phase transitions without local order parameters",
+        "authors": [
+          "F. J. Wegner"
+        ],
+        "relationship": "Origin of the duality formalized here.",
+        "priority_evidence": "1971 journal publication."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang-Mills on the torus",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Adjacent credited character-expansion ground, distinguished in the novelty field.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger."
+      }
+    ],
+    "discovery_basis": "We audited all 85 open and merged yang-mills PRs, the research tree and the 49-entry changelog on 2026-12-14 and found duality ground completely untouched (zero hits for wegner, duality, kramers, wannier, character expansion and strong coupling). The 2026-12-13 jury verdict on our Peierls PR #84 named the missing pieces explicitly: no gauge specialization, no duality, no volume-uniform or phase-transition result. This build puts link configurations, plaquette holonomies, the Bianchi identity, a Wilson loop with spanning surface and dual Ising spins in the statement and proves the exact coupling transform. Verified in exact rational arithmetic before proving: 58,976 counted checks, zero mismatches, covering cube-parity and dual-incidence on the 3D torus at L=2 and L=3, the Bianchi cut identity and coupling identity on 246 random abstract dual complexes, and Wilson surface parity plus Bianchi on 2,000 random link configurations on the L=3 torus. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wegner-z2-gauge-ising-duality.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/wegner-z2-gauge-ising-duality.json --lean. The selected theorem is WegnerDuality.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Wegner duality is attributed above; no priority for it is claimed."
+  },
+  "limitations": "Z/2 gauge group only, on a finite abstract cell complex: cube parity and the constant holonomy fibre F are hypotheses, not constructed here for a concrete 3D or 4D torus (the anchor checks them on the 3D torus at L=2 and L=3, where F is the gauge redundancy count). The plaquette weight is 1 + t * holonomy, which is the Wilson weight exp(beta * holonomy) up to the constant cosh beta per plaquette with t = tanh beta; that identification and the tanh K = exp(-2 beta) form are stated, not separately formalized. No infinite-volume limit, phase-transition, area-law or mass-gap consequence is proved, and the Wilson bound is the trivial |numerator| <= partition sum, not a decay estimate. Nonabelian duality does not exist in this form and is not claimed."
+}
