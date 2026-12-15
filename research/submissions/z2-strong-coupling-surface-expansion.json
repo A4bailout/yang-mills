@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Strong-coupling surface expansion for Z/2 lattice gauge theory: Wilson loop as spanning-surface sum with area-law bound",
+  "claim": "For a finite cell complex with links L, plaquettes P and plaquette boundaries bnd p (a finset of links), Z/2 link configurations U : L -> Bool with plaquette holonomy signs hol p = prod_{e in bnd p} sgn (U e), a Wilson loop W (a finset of links) and a coupling parameter t (t = tanh beta for the Wilson weight exp(beta * hol p), up to cosh beta per plaquette), StrongCoupling.result proves as one bundle: (1) the gauge partition sum over configurations of prod_p (1 + t * hol p) equals 2^|L| times the sum over closed plaquette surfaces A (boundary empty, a link in the boundary of an odd number of A-plaquettes being the boundary) of t^|A|; (2) the Wilson loop numerator, with the loop sign prod_{e in W} sgn (U e) inserted, equals 2^|L| times the sum over plaquette surfaces A spanning W (boundary exactly W) of t^|A|; (3) for 0 <= t the partition sum is at least 2^|L|, the empty-surface term; (4) for 0 <= t, |Wilson numerator| <= partition sum times the spanning-surface sum, so the Wilson expectation is at most that surface sum; (5) area law: for 0 <= t <= 1, if every surface spanning W has area at least a, then |Wilson numerator| <= partition sum * (2^|P| * t^a), exponential decay in the minimal spanning area. Link configurations, plaquette holonomies, the Wilson loop and its spanning surfaces are in the statement throughout.",
+  "novelty": "First strong-coupling expansion or surface-expansion statement on this track: checked live 2026-12-15 against all 88 open and merged yang-mills PRs, the research tree (107 paths), changelog, bricks, archive and milestones: strong coupling and strong-coupling return zero title/tree hits (search API only pr-17, a Hessian/transfer-matrix note), surface expansion, cluster expansion, loop equation and string tension zero everywhere, slug zero. Adjacent credited work read and distinguished: pr-42/pr-47 evaluate finite-abelian Wilson loops exactly in 2D on the torus with an area-law bound there, where an area law holds at all couplings; this is the strong-coupling surface representation on an arbitrary finite cell complex in any dimension, where the bound is exponential in minimal spanning area with the surface sum itself exact. Our pr-85 Wegner duality, credited 400 on 2026-12-15, states the dual Ising cut sum and coupling transform, not the spanning-surface expansion or any area bound; pr-41 is Elitzur/Gibbs invariance. Figure searches for the anchor count (30,730,656 / 30730656 / 30 730 656) and canonical size (11,692 / 11692 / 11 692) return nothing on this ground except spaced-form tokenisation hits on pr-30/pr-11. No priority for the strong-coupling expansion itself is claimed; the contribution is the exact finite bundle, partition sum, Wilson numerator, positivity floor and area-law bound, formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical prior art for link variables, plaquette holonomies and the strong-coupling expansion, formalized here in finite Z/2 form, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+      "relationship": "Kogut review of lattice gauge theory including strong-coupling expansions and area-law behaviour; classical prior art."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+      "relationship": "Our Wegner Z/2 gauge-Ising duality, credited 400; dual cut sum and coupling transform, no spanning-surface expansion or area bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited exact Wilson loops and area law for finite abelian 2D lattice Yang-Mills on the torus; no arbitrary-complex surface expansion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/47",
+      "relationship": "Credited infinite-volume area law for normalized 2D finite-abelian Wilson loops; 2D torus only."
+    }
+  ],
+  "research_direction": "Confinement diagnostics: strong-coupling surface expansions, spanning-surface sums and area-law bounds for Wilson loops",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Classical source for lattice gauge links, plaquettes and strong-coupling area-law behaviour formalized here for Z/2 on a finite cell complex.",
+        "priority_evidence": "1974 Physical Review D publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/85",
+        "title": "Wegner duality for Z/2 lattice gauge theory: gauge partition sum and Wilson loop are dual Ising sums",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited duality ground on this track, distinguished in the novelty field.",
+        "priority_evidence": "Credited 400 on the Yang-Mills ledger, merged 2026-12-15."
+      }
+    ],
+    "discovery_basis": "We audited all 88 open and merged yang-mills PRs, the research tree (107 paths), changelog, bricks, archive and milestones on 2026-12-15 and found the strong-coupling sector untouched: zero title/tree hits for strong coupling, surface expansion, cluster expansion, loop equation and string tension, while credited area-law ground is 2D finite-abelian torus work (pr-42/pr-47) and our credited pr-85 is duality. The statement contains link configurations, plaquette holonomies, the Wilson loop and spanning surfaces themselves, the shape pr-80/pr-85 proved pays. Verified in exact integer arithmetic before proving: 30,730,656 counted checks, zero mismatches, on the 2D torus at L=3, 3D boxes and the cube, numerator for every link subset by Walsh-Hadamard transform against surface-subset enumeration at eight couplings including negative and above one, plus both area bounds cross-multiplied. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-strong-coupling-surface-expansion.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-strong-coupling-surface-expansion.json --lean. The selected theorem is StrongCoupling.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The strong-coupling expansion is attributed above; no priority for it is claimed."
+  },
+  "limitations": "Z/2 gauge group only, on a finite abstract cell complex: plaquette boundaries are supplied as link finsets, not constructed for a concrete 4D torus, and no Bianchi or cube structure is assumed or needed. The plaquette weight is 1 + t * holonomy, the Wilson weight exp(beta * holonomy) up to cosh beta per plaquette with t = tanh beta; that identification is stated, not separately formalized. The area-law prefactor 2^|P| counts all plaquette subsets crudely, so the bound is exponential in minimal area but not sharp, and no infinite-volume limit, string tension value, phase transition or mass-gap consequence is proved. Nonabelian strong-coupling expansions need character data not stated here."
+}
