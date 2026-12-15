@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Mandelstam identities for SU(2) Wilson loops: based-loop holonomy algebra on the finite lattice",
+  "claim": "For a finite lattice graph (sites V, links L with src/tgt), link variables U : L -> SL(2, C) (the determinant-one matrices containing SU(2)), a gauge transformation h : V -> SL(2, C), and two based loops xs, ys at a site x, where a loop is a list of oriented links whose endpoints match consecutively and close at x, Mandelstam.result defines the holonomy of a loop as the ordered product of its oriented link matrices and the Wilson loop W(xs) as its trace, and proves: (1) concatenation and reversed-first-loop concatenation are based loops; (2) holonomy is gauge covariant, conjugating by h(x) under U(l) -> h(tgt l) U(l) h(src l)^-1, so the Wilson loop is gauge invariant; (3) holonomy of a concatenation is the product of holonomies and holonomy of the reversed loop is the inverse holonomy; (4) the Mandelstam identity W(xs) * W(ys) = W(xs ++ ys) + W(revFlip xs ++ ys); (5) reversal invariance W(revFlip xs) = W(xs); (6) cyclicity W(xs ++ ys) = W(ys ++ xs); (7) the square identity W(xs) * W(xs) = W(xs ++ xs) + 2; (8) the empty loop has W = 2. Link configurations, based loops, holonomies, gauge transformations and Wilson traces are all in the statement.",
+  "novelty": "First Mandelstam, loop-algebra or Wilson-loop trace-identity statement on this track. Checked live 2026-12-14 against all 87 open and merged yang-mills PRs, the research tree (103 paths), the changelog, the contribution archive, bricks and milestones: mandelstam and cayley return zero hits in titles, bodies, tree, changelog, archive, bricks and milestones and zero in search API; loop algebra hits only pr-30 (1D Z/2 holonomy invariant) and pr-80 (Wilson-'t Hooft operator algebra, credited 300, finite abelian electric/magnetic operators, no SU(2) loop traces); trace identity hits only pr-81 (Ginsparg-Wilson index trace, lattice fermions) and pr-33 (fixed-trace SU(2) minimax, closed unmerged), neither states a Wilson-loop product identity. Wilson loop neighbours read and distinguished: pr-42/pr-44/pr-47 are finite abelian character Wilson loops and area laws, pr-77 (parked) is nonabelian rectangle Stokes, pr-85 (parked) is Z/2 Wegner duality; none states relations among based-loop traces. Figure searches for the anchor count (42,400 / 42400 / 42 400) return nothing on this ground in any track corpus. No priority for the Mandelstam identities is claimed; the contribution is the exact finite-lattice based-loop bundle, covariance, concatenation, reversal, cyclicity and the product identity, formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/pdf/hep-th/9311126",
+      "relationship": "Solution of the SU(2) Mandelstam constraints; classical prior art for the fundamental trace identity Tr Ua Ub - Tr Ua Tr Ub + Tr Ua Ub^-1 = 0, formalized here for based lattice loops, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge links and plaquette holonomies; classical prior art."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300; finite abelian electric/magnetic operators, no SU(2) Wilson-loop trace relations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited exact Wilson loops and area law for finite abelian 2D lattice Yang-Mills; character loops, no Mandelstam identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/77",
+      "relationship": "Parked nonabelian ordered rectangle Stokes theorem; boundary holonomy as transported plaquette product, no trace product identity."
+    }
+  ],
+  "research_direction": "Loop representation route: based Wilson loops, Mandelstam trace identities and the algebra they generate on the finite lattice",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/pdf/hep-th/9311126",
+        "title": "Solution of the SU(2) Mandelstam constraints",
+        "authors": [
+          "N. J. Watson"
+        ],
+        "relationship": "Classical source for the SU(2) Mandelstam identity formalized here for based lattice loops.",
+        "priority_evidence": "1993 arXiv publication hep-th/9311126."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+        "title": "Wilson-'t Hooft operator algebra: unitary electric and magnetic operators, exact commutation phase, sector shifting, and no common eigenvector when they link",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited operator-algebra ground on this track, distinguished in the novelty field.",
+        "priority_evidence": "Credited 300 on the Yang-Mills ledger."
+      }
+    ],
+    "discovery_basis": "We audited all 87 open and merged yang-mills PRs, the research tree (103 paths), the changelog, the contribution archive, bricks and milestones on 2026-12-14 and found the loop-algebra sector untouched: zero hits for mandelstam and cayley everywhere including search API, while credited Wilson-loop ground is finite abelian (pr-42) and parked ground is Stokes (pr-77) and Z/2 duality (pr-85). pr-80 credited 300 for a finite gauge operator statement while pr-84 was rejected 0 with no gauge object; this statement contains link configurations, based loops, holonomies, gauge transformations and Wilson traces themselves. Verified in exact Gaussian-rational arithmetic before proving: 42,400 counted checks, zero mismatches, on a 6-link graph with diagonal, random SL(2) link variables and gauge transformations built from elementary matrices, five based loops, covering covariance, invariance, concatenation, reversal, cyclicity, the Mandelstam identity and the square identity. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mandelstam-wilson-loop-algebra-sl2.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/mandelstam-wilson-loop-algebra-sl2.json --lean. The selected theorem is Mandelstam.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Mandelstam identities are attributed above; no priority for them is claimed."
+  },
+  "limitations": "Link variables lie in SL(2, C), the determinant-one matrices containing SU(2); unitarity is not assumed, because the Mandelstam identity needs only determinant one, so no bound |W| <= 2 and no reality of the trace is stated. Loops are based at one site on an abstract finite graph, not a concrete 4D torus; there is no Gibbs measure, loop expectation, area law, continuum limit or mass-gap estimate, and no claim that these identities generate all loop relations. The identity is the rank-two case only; SU(N) for N >= 3 needs higher trace identities not stated here."
+}
