@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Perron-Frobenius vacuum uniqueness and explicit exponential clustering for the finite-group nonabelian transfer matrix",
+  "claim": "Contribution.result holds for any finite set of spatial links with endpoint maps src, tgt into a finite set of sites, any finite gauge group G, any N, any real coupling beta, any unitary representation rho of G (rho(ab)=rho(a)rho(b) and rho(a^-1)=rho(a)*), and any strictly positive spatial weight w. With wil(g)=Re tr rho(g), the temporal kernel K(U,V)=sum over temporal-link assignments W of the product over spatial links l of exp(beta wil(W(src l) V(l) W(tgt l)^-1 U(l)^-1)), and the transfer kernel T(U,V)=w(U) K(U,V) w(V), the theorem proves: (1) T is entrywise strictly positive; and (2) there exist lam>0, a strictly positive psi, kappa>=1, a Doob kernel P and a probability law pi such that psi is a lam-eigenvector of T; every real eigenvalue mu of T (with a nonzero eigenvector) satisfies mu<=lam; every nonnegative nonzero eigenvector of T, for any real eigenvalue, is a strictly positive scalar multiple of psi, so the nonnegative vacuum is unique; every entry ratio of T is bounded by kappa; P(U,V)=T(U,V) psi(V)/(lam psi(U)) has row sums 1; pi(U)=psi(U)^2/sum_V psi(V)^2 is strictly positive, sums to 1 and is stationary for P; and for every bounded observable F with |F|<=M, every initial probability law mu and every n, |E_mu[F after n Doob steps] - E_pi[F]| <= 2 M (1-1/kappa^2)^n. The clustering bound is explicit, with kappa the max/min entry ratio of T.",
+  "novelty": "This is the successor lift named as open in the limitations of the credited nonabelian-reflection-positivity record, which states: no spectral gap and no Perron-Frobenius uniqueness of the vacuum. That record proves reflection positivity of the same finite-group transfer kernel; this record proves the Perron-Frobenius package for it: positive vacuum, uniqueness among nonnegative eigenvectors, real-eigenvalue maximality, the Doob transform with stationary law proportional to psi^2, and an explicit exponential clustering rate. The abelian transfer-matrix spectral-gap records on this ledger use character expansions and do not cover nonabelian groups. The proof here is representation-free: entrywise positivity and symmetry of the temporal kernel, a Rayleigh-quotient maximizer for the symmetric kernel, the min-ratio argument for nonnegative eigenvectors, and a Dobrushin-style L1 contraction of the Doob kernel from its uniform entry lower bound. No Perron-Frobenius, Doob-transform or vacuum-uniqueness result for this kernel was found in the credited records, open pull requests or issues of this repository at submission time.",
+  "prior_art": [
+    {
+      "reference": "Credited track contribution nonabelian-reflection-positivity (research/submissions/nonabelian-reflection-positivity.json in this repository)",
+      "relationship": "Predecessor: proves reflection positivity of the same finite-group transfer kernel and explicitly leaves Perron-Frobenius vacuum uniqueness and the spectral gap open. Its definitions of wil, K and the transfer kernel are restated here; it is not imported as a dependency."
+    },
+    {
+      "reference": "K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Annals of Physics 110 (1978) 440-471, https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Source of reflection positivity and the positive transfer matrix for lattice gauge theories."
+    },
+    {
+      "reference": "O. Perron, Zur Theorie der Matrices, Mathematische Annalen 64 (1907) 248-263; G. Frobenius, Uber Matrizen aus nicht negativen Elementen, Sitzungsberichte der Preussischen Akademie der Wissenschaften (1912) 456-477",
+      "relationship": "Classical Perron-Frobenius theorem for positive matrices, formalized here for the symmetric entrywise-positive transfer kernel by a Rayleigh-quotient route."
+    },
+    {
+      "reference": "J. L. Doob, Stochastic Processes, Wiley (1953)",
+      "relationship": "The Doob h-transform turning the Perron eigenvector into a Markov kernel with stationary law proportional to psi^2; the explicit contraction rate is proved here from the entry-ratio bound."
+    }
+  ],
+  "research_direction": "Transfer matrix, vacuum uniqueness and clustering for nonabelian lattice Yang-Mills (Osterwalder-Seiler)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471.",
+        "relationship": "Original reflection-positivity and transfer-matrix framework extended here with vacuum uniqueness and clustering."
+      },
+      {
+        "reference": "Mathematische Annalen 64 (1907) 248-263",
+        "title": "Zur Theorie der Matrices",
+        "authors": [
+          "Oskar Perron"
+        ],
+        "priority_evidence": "Published 1907.",
+        "relationship": "Classical Perron-Frobenius positive-matrix theorem formalized for this kernel."
+      }
+    ],
+    "discovery_basis": "The credited nonabelian-reflection-positivity record proves positivity of this transfer kernel and names Perron-Frobenius vacuum uniqueness as missing. The kernel is in fact entrywise strictly positive and symmetric for every real beta and every positive spatial weight, so the symmetric Perron-Frobenius argument applies directly, and the Doob transform gives explicit exponential clustering with rate set by the entry ratio. This record carries out that lift in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonabelian-transfer-vacuum-uniqueness-clustering.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nonabelian-transfer-vacuum-uniqueness-clustering.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "contributions": "The Perron-Frobenius package for symmetric entrywise-positive kernels (Rayleigh maximizer, positive vacuum, min-ratio uniqueness for nonnegative eigenvectors, real-eigenvalue maximality), the Doob transform and explicit L1 contraction and clustering bound, the symmetry and entrywise positivity of the temporal kernel for every real beta, the Lean proofs and this record were produced by an AI agent acting for the wallet holder, who directed the submission. The classical theorems are Perron-Frobenius, Doob and Osterwalder-Seiler; no code is copied."
+  },
+  "limitations": "Finite gauge group and finite volume only: sums over configurations and temporal links stand in for Haar integrals, so compact Lie groups such as SU(N), the infinite-volume limit, the continuum limit and the Clay mass gap are not addressed. The spatial weight w is an arbitrary strictly positive function, so spatial plaquettes enter only through w. Vacuum uniqueness is stated and proved for nonnegative eigenvectors, which is the physical vacuum statement; uniqueness of the full signed lam-eigenspace is not separately stated. Eigenvalue maximality is for real eigenvalues; no complex-spectrum statement is made. The clustering rate 1-1/kappa^2, with kappa the max/min entry ratio of T, is explicit but crude and deteriorates with volume and coupling; it is not a uniform mass-gap bound."
+}
