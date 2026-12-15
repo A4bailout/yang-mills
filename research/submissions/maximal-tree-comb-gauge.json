@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Maximal-tree comb gauge on the quadrant lattice: existence, constant residual freedom, plaquette-column data, and flat implies pure gauge",
+  "claim": "For link fields U, W on the quadrant lattice (sites pairs of naturals, U (i,j) the horizontal link to (i+1,j), W (i,j) the vertical link to (i,j+1)) valued in an arbitrary, possibly nonabelian, group, there is a gauge transformation g, parallel transport along the bottom row then up the column, such that every comb-tree link becomes trivial (all vertical links and the bottom-row horizontal links), every remaining horizontal link at height j equals the conjugate by the bottom-row transport of the inverse one-column loop holonomy of height j, and if every plaquette holonomy is trivial then the gauge-fixed configuration is trivial, so a flat configuration on the quadrant is pure gauge. The residual freedom is exactly the constant gauge transformations: any h preserving triviality of the tree links is constant.",
+  "novelty": "First maximal-tree gauge result on this track, and the gap is named in credited limitations: pr-12 (axial gauge) states that gauge fixing of spatial links, a full maximal-tree gauge, the residual freedom and uniqueness of the gauge-fixed form are not treated, and pr-20 states that its missing surjectivity needs a full maximal-tree gauge fixing. No credited or open track work states a maximal-tree gauge with its residual classification (checked against the credited ledger and all open and merged research PRs; maximal-tree and tree-gauge searches hit only those limitation mentions in pr-12 and pr-20). The contribution is the formalization for an arbitrary group: explicit comb-tree gauge transformation, the remaining links identified as plaquette-column data, flat implies pure gauge on the quadrant (the simply connected case pr-10 lists as not proved), and residual freedom exactly the constants. No priority for maximal-tree gauge fixing itself is claimed. Rechecked live 2026-12-14 against all 85 open and merged yang-mills PRs and the research tree (103 paths): maximal-tree and comb-gauge searches return only this PR plus the credited limitation mentions in pr-12/pr-20; near-flat gauge fixing (pr-26/pr-34) is a distance estimate, not a maximal-tree gauge or residual classification.",
+  "limitations": "Quadrant lattice with an open boundary, not the periodic torus: on the torus a maximal tree leaves Polyakov-loop data, which is not treated here. No Faddeev-Popov identity, Haar measure, counting of gauge orbits, action or continuum consequence is claimed. Definitions are restated locally rather than imported from pr-10 or pr-12, so reuse is by statement compatibility, not by dependency.",
+  "research_direction": "Lattice regularization route: maximal-tree gauge fixing as the kernel for plaquette independence, orbit counting and flat-configuration classification",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Lattice gauge links, plaquette holonomies and gauge transformations; classical prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+      "relationship": "Standard reference for lattice gauge fixing including maximal-tree gauge; formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice foundations: plaquette holonomy and gauge invariance; its limitations list flat implies pure gauge on simply connected regions as not proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/12",
+      "relationship": "Credited axial gauge on the periodic lattice; its limitations state a full maximal-tree gauge, residual freedom and uniqueness are not treated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/20",
+      "relationship": "Credited corner-flat classification; its limitations state the missing surjectivity needs a full maximal-tree gauge fixing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/22",
+      "relationship": "Credited gauge stabilizers and residual freedom of the axial gauge only; no maximal-tree gauge."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of lattice gauge links and plaquette holonomies.",
+        "priority_evidence": "1974 journal publication."
+      },
+      {
+        "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+        "title": "An introduction to lattice gauge theory and spin systems",
+        "authors": [
+          "John B. Kogut"
+        ],
+        "relationship": "Classical lattice gauge fixing, including maximal-tree gauge.",
+        "priority_evidence": "1979 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and all 85 open and merged research PRs (rechecked live 2026-12-14) on this track, found maximal-tree gauge named only as missing ground in the limitations of credited pr-12 and pr-20, verified the gauge transformation, the remaining-link formula and the flat case in the symmetric group S3 on random link configurations before formalizing, and proved existence by explicit parallel transport, the flat case by induction on column height, and the residual classification by induction along the tree. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/maximal-tree-comb-gauge.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/maximal-tree-comb-gauge.json --lean. The selected theorem is TreeGauge.result."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical maximal-tree gauge construction and lattice conventions are attributed above; no priority for them is claimed."
+  }
+}
