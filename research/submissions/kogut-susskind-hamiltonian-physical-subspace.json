@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills: electric Laplacian and plaquette potential on the physical subspace",
+  "claim": "For a finite lattice graph (sites V, links L), plaquettes P as link cycles a, b, c, d with matching endpoints, a finite gauge group G, an electric generating set S closed under inversion and conjugation, a class function w maximal at the identity, and alpha, beta >= 0, KSHam.result defines the Kogut-Susskind Hamiltonian H on complex wavefunctions over link configurations U : L -> G (alpha times the electric Laplacian over links and moves in S, plus beta times the magnetic plaquette potential sum_p (w(1) - w(holonomy_p(U)))) and proves: (1) H maps gauge-invariant (physical, Gauss-law) wavefunctions to gauge-invariant wavefunctions; (2) H is self-adjoint for the counting inner product; (3) the exact quadratic form inner(psi, H psi) = alpha/2 * sum over links, moves, configurations of |psi(U) - psi(electric move)|^2 + beta * sum over configurations of potential * |psi(U)|^2, nonnegative termwise; (4) for alpha, beta > 0, H psi = 0 forces psi invariant under every electric move and supported where the plaquette potential vanishes; (5) if S generates G and the potential is positive somewhere, H psi = 0 forces psi = 0, so the finite-volume Hamiltonian has trivial kernel. Link configurations, plaquette holonomies, gauge transformations, the physical subspace and the Hamiltonian are all in the statement.",
+  "novelty": "First Hamiltonian, Kogut-Susskind, electric-Laplacian or Casimir statement on this track. Checked live 2026-12-14 against all 85 open and merged yang-mills PRs, the research tree (103 paths), the 49-entry changelog and the contribution archive (no yang-mills rows, so the merged-PR scan plus research tree is the track ledger): title and tree scans for hamiltonian, kogut, susskind, electric field, casimir, laplacian, matter, higgs, detailed balance, anomaly, creutz, string tension, gradient flow, confinement and screening return zero hits, and search-API checks return only neighbours read and distinguished: kogut hits only our own pr-76/pr-77/pr-78/pr-80 citing Kogut as prior art, susskind and electric laplacian zero, hamiltonian hits only our pr-80 (Wilson-'t Hooft operator algebra for ZMod N, credited 300, electric and magnetic unitary operators with a commutation phase, no Hamiltonian, no electric Laplacian, no plaquette potential, no quadratic form); reflection positivity hits pr-52 (nonabelian Osterwalder-Seiler transfer-matrix positivity, Euclidean kernel, no Hamiltonian operator or kernel statement) and pr-44 (finite-abelian transfer spectrum); gauss law and physical subspace hit our parked pr-79 (gauge-averaging projection onto the physical subspace, no dynamics) and pr-51 (electric flux conservation for character fields). Adjacent pr-41 Elitzur/Gibbs, pr-42 abelian 2D area law, pr-48 abelian transfer gap and our parked pr-85 Wegner duality state no Hamiltonian or operator. Figure searches for the anchor count (17,605 / 17605 / 17 605) return nothing on the track. No priority for the Hamiltonian itself is claimed; the contribution is the exact finite-group bundle formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut-Susskind Hamiltonian formulation of lattice gauge theory; classical prior art, formalized here for finite gauge groups, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge links, plaquette holonomies and action; classical prior art."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300 and merged 2026-12-14; unitary electric/magnetic operators for ZMod N, no Hamiltonian or quadratic form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited nonabelian Osterwalder-Seiler reflection positivity and finite-group transfer matrix; Euclidean kernel positivity, no Hamiltonian operator statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/79",
+      "relationship": "Our parked Gauss-law projection onto the physical subspace; averaging operator and range characterisation, no dynamics or Hamiltonian."
+    }
+  ],
+  "research_direction": "Hamiltonian lattice route: Kogut-Susskind electric Laplacian and plaquette potential on the physical subspace for finite-volume gap arguments",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "J. B. Kogut",
+          "L. Susskind"
+        ],
+        "relationship": "Origin of the Hamiltonian formulation formalized here in finite-group form.",
+        "priority_evidence": "1975 journal publication."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+        "title": "Wilson-'t Hooft operator algebra: unitary electric and magnetic operators, exact commutation phase, sector shifting",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited operator-algebra ground on this track, distinguished in the novelty field.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger, merged 2026-12-14."
+      }
+    ],
+    "discovery_basis": "We audited all 85 open and merged yang-mills PRs, the research tree (103 paths) and the 49-entry changelog on 2026-12-14 and found the Hamiltonian formulation completely untouched: zero hits for hamiltonian (except our credited pr-80 operator algebra), kogut, susskind, casimir and laplacian in titles, tree paths, changelog and archive, while the track objective is a mass gap, which in Hamiltonian form is a spectral gap above the ground state. pr-80 credited 300 for a finite gauge operator statement while pr-84 was rejected 0 with no gauge object; this statement contains link configurations, plaquette holonomies, gauge transformations, the physical subspace and the Hamiltonian. Verified in exact Gaussian-rational arithmetic before proving: 17,605 counted checks, zero mismatches, on S3 gauge theory on a 4-link square lattice (1,296 configurations, transposition generating set, standard character weight), covering self-adjointness, the exact quadratic form, gauge-invariance preservation, holonomy conjugation, electric-move conjugation and constant wavefunctions. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kogut-susskind-hamiltonian-physical-subspace.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/kogut-susskind-hamiltonian-physical-subspace.json --lean. The selected theorem is KSHam.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Kogut-Susskind Hamiltonian is attributed above; no priority for it is claimed."
+  },
+  "limitations": "Finite gauge group only: the electric term is the Cayley Laplacian over a supplied generating set S (anchor: transpositions in S3), not the Lie-algebra Casimir for SU(N)/U(1). The weight w is a supplied class function maximal at the identity, not constructed from a representation. Plaquettes are abstract link cycles with endpoint consistency, not a concrete 4D torus; no continuum, infinite-volume or quantitative gap bound is proved, and trivial kernel is finite-volume positivity, not a mass-gap estimate. Kernel statements need alpha, beta > 0."
+}
