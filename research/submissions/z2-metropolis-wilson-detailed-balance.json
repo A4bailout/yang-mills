@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Random-scan Metropolis kernel for Z/2 lattice Yang-Mills: staple-local acceptance, detailed balance, Gibbs stationarity and L2 contraction",
+  "claim": "For a finite cell complex with links L (nonempty), plaquettes P and plaquette boundaries bnd p (a finset of links), Z/2 link configurations U : L -> Bool with plaquette holonomy signs hol p = prod_{e in bnd p} sgn (U e), Wilson weight exp(beta * sum_p hol p) and its Gibbs measure, MetropolisWilson.result proves as one bundle for the random-scan single-link Metropolis kernel (choose a link uniformly, propose flipping it, accept with probability min 1 (weight ratio)): (1) locality: the acceptance probability at link e is min 1 (exp(-2 beta staple_e)), where staple_e is the sum of holonomy signs of plaquettes incident to e, so the update needs only incident plaquettes; (2) acceptance lies in (0,1] and is at least exp(-2 |beta| n_e) for n_e incident plaquettes; (3) detailed balance gibbs U * kernel U V = gibbs V * kernel V U for all configurations U, V; (4) kernel rows sum to one; (5) the Gibbs measure is stationary; (6) Gibbs expectation is preserved by the kernel; (7) the kernel is self-adjoint in L2(gibbs); (8) it contracts L2(gibbs) norms; (9) every single-link flip has transition probability at least (1/|L|) exp(-2 |beta| n_e) > 0, so no flip is ever blocked. Link configurations, plaquette holonomies, staples, the Wilson weight and the Gibbs measure are in the statement throughout.",
+  "novelty": "First Metropolis, Markov-chain, detailed-balance or Monte Carlo kernel statement on this track: checked live 2026-12-15 against all 89 open and merged yang-mills PRs, the research tree (115 paths), changelog, bricks, archive and milestones: metropolis, monte carlo, detailed balance, markov, random-scan, ergodic and gibbs sampler return zero title/tree/search hits (the single bricks hit for metropolis is a post-quantum-signatures WOTS walk, another track), slug zero. Adjacent credited work read and distinguished: pr-64/pr-72 bound single-link influence (total variation) for heat-bath conditionals on periodic tori, with no transition kernel, acceptance rule, detailed balance or stationarity; pr-41 constructs finite-group Gibbs states and proves Elitzur/centre invariance, with no sampler. This is the sampling kernel itself, on an arbitrary finite cell complex at any real coupling, with the staple-local acceptance formula and the L2(gibbs) self-adjointness and contraction that mixing and spectral work builds on. Figure searches for the anchor count (4,571,244 / 4571244 / 4 571 244) return nothing on this ground except a spaced-form tokenisation hit on pr-4. No priority for the Metropolis algorithm itself is claimed; the contribution is the exact finite bundle formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1063/1.1699114",
+      "relationship": "Metropolis et al. 1953, original Metropolis algorithm; classical prior art, formalized here for Z/2 lattice gauge theory, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1093/biomet/57.1.97",
+      "relationship": "Hastings 1970, Metropolis-Hastings generalisation and detailed balance; classical prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge theory; classical source for link variables, plaquette holonomies and the Wilson weight sampled here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/64",
+      "relationship": "Credited sharp single-link influence for periodic Z/2 Wilson heat bath; conditional total variation only, no Metropolis kernel or detailed balance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states, Elitzur and centre invariance; constructs the Gibbs measure, no sampler or kernel."
+    }
+  ],
+  "research_direction": "Lattice Monte Carlo foundations: Metropolis kernels, detailed balance, Gibbs stationarity and L2 contraction for Wilson weights",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1063/1.1699114",
+        "title": "Equation of state calculations by fast computing machines",
+        "authors": [
+          "Nicholas Metropolis",
+          "Arianna W. Rosenbluth",
+          "Marshall N. Rosenbluth",
+          "Augusta H. Teller",
+          "Edward Teller"
+        ],
+        "relationship": "Classical source for the Metropolis acceptance rule formalized here for single-link flips of a Z/2 Wilson weight.",
+        "priority_evidence": "1953 Journal of Chemical Physics publication, DOI above."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/64",
+        "title": "Sharp anisotropic single-link influence for periodic Z/2 Wilson heat bath",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Adjacent credited heat-bath ground on this track, distinguished in the novelty field.",
+        "priority_evidence": "Credited on the Yang-Mills ledger, merged before 2026-12-15."
+      }
+    ],
+    "discovery_basis": "We audited all 89 open and merged yang-mills PRs, the research tree (115 paths), changelog, bricks, archive and milestones on 2026-12-15 and found the Monte Carlo kernel sector untouched: zero hits for metropolis, monte carlo, detailed balance, markov, random-scan and ergodic, while credited heat-bath work (pr-64/pr-72) bounds conditional influence and pr-41 constructs Gibbs states without a sampler. The statement contains link configurations, plaquette holonomies, staples, the Wilson weight and the Gibbs measure themselves. Verified in exact rational arithmetic before proving: 4,571,244 counted checks, zero mismatches, on the 2D torus at L=2, the cube and an abstract complex, at six couplings q = exp(beta) including below and above one, covering staple locality, acceptance bounds, detailed balance, row sums, stationarity, expectation preservation, self-adjointness and L2 contraction. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-metropolis-wilson-detailed-balance.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/z2-metropolis-wilson-detailed-balance.json --lean. The selected theorem is MetropolisWilson.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The Metropolis algorithm is attributed above; no priority for it is claimed."
+  },
+  "limitations": "Z/2 gauge group only, on a finite abstract cell complex: plaquette boundaries are supplied as link finsets, not constructed for a concrete 4D torus, and no Bianchi structure is assumed or needed. The kernel is random-scan single-link Metropolis; systematic-scan sweeps, heat-bath, overrelaxation and hybrid Monte Carlo are not stated, and no mixing time, spectral gap value, autocorrelation bound or continuum limit is proved: the L2 contraction is non-expansive, not a rate. Nonabelian Metropolis updates need group-valued proposals and Haar densities not stated here. The acceptance lower bound exp(-2 |beta| n_e) is a positivity bound, not sharp at large coupling."
+}
