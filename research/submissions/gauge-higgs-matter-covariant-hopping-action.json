@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gauge-Higgs matter coupling for lattice Yang-Mills: covariant hopping, gauge-invariant action and zero-action vacua",
+  "claim": "For a finite lattice graph (sites V, links L), plaquettes P as link cycles a, b, c, d with matching endpoints, a gauge group G, a matter field phi : V -> E in a normed space E with a representation rho of G by norm-preserving additive maps (rho(1) = id, rho(a*b) = rho(a) after rho(b), rho preserves subtraction and norm), a class function w maximal at the identity, and couplings beta, kappa, lam >= 0 with Higgs vacuum norm v, GaugeHiggs.result defines the gauge-Higgs action on link configurations U : L -> G and matter phi: beta * sum_p (w(1) - w(plaquette holonomy_p(U))) + kappa * sum_l ||phi(tgt l) - rho(U l)(phi(src l))||^2 + lam * sum_x (||phi x||^2 - v^2)^2, and proves: (1) the covariant difference phi(tgt l) - rho(U l)(phi(src l)) is gauge covariant, transforming by rho(h(tgt l)); (2) plaquette holonomy conjugates at its base point; (3) the full gauge-Higgs action is exactly gauge invariant; (4) the action is nonnegative; (5) matter norm at each site is gauge invariant; (6) the dressed two-point separation ||phi(y) - rho(g)(phi(x))|| is invariant when the transporter g transforms as h(y) g h(x)^-1; (7) for beta, kappa, lam > 0, zero action forces w(holonomy_p) = w(1) on every plaquette, covariant constancy on every link, and ||phi x||^2 = v^2 at every site; (8) covariant constancy around a plaquette forces rho(plaquette holonomy) to fix the matter field at the base point. Link configurations, plaquette holonomies, gauge transformations and the matter field are all in the statement.",
+  "novelty": "First matter, Higgs, hopping or meson statement on this track. Checked live 2026-12-14 against all 86 open and merged yang-mills PRs, the research tree (103 paths), the changelog and the contribution archive: title, tree, changelog and archive scans for higgs, matter, hopping, meson, gauge-higgs, covariant hopping and covariant difference return zero hits, and search-API checks for each return zero. Neighbours read and distinguished: pr-10 Wilson action gauge invariance and classical vacua for unitary representations is pure gauge, no matter field, no covariant difference, no Higgs potential; pr-41 finite-group Gibbs/Elitzur and pr-15 center symmetry are pure-gauge Gibbs and Polyakov ground, no matter coupling; pr-52 reflection positivity and pr-80 Wilson-'t Hooft operator algebra (credited 300) state no matter field; our parked pr-85 Wegner duality, pr-86 Kogut-Susskind Hamiltonian, pr-79 Gauss projection, pr-77 nonabelian Stokes and pr-78 comb gauge are all pure gauge. Covariant hits only pr-12/pr-15/pr-16 Polyakov covariance. Figure searches for the anchor count (42,919 / 42919 / 42 919) return nothing on this ground. No priority for gauge-Higgs coupling itself is claimed; the contribution is the exact finite-lattice bundle, covariance, invariance, dressed separation and zero-action characterisation, formalised as one reusable statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson lattice gauge links, plaquette holonomies and action; classical prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.19.3682",
+      "relationship": "Fradkin-Shenker lattice gauge theories with Higgs fields; classical prior art for gauge-Higgs coupling, formalized here in finite-lattice form, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited pure-gauge Wilson action invariance and classical vacua for unitary representations; no matter field or hopping term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/41",
+      "relationship": "Credited finite-group Gibbs states and Elitzur theorem, pure gauge; no matter coupling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300; unitary electric/magnetic operators, no matter field."
+    }
+  ],
+  "research_direction": "Gauge-Higgs route: matter in a representation, covariant hopping and Higgs potential coupled to Wilson plaquettes on the finite lattice",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.19.3682",
+        "title": "Phase diagrams of lattice gauge theories with Higgs fields",
+        "authors": [
+          "E. Fradkin",
+          "S. H. Shenker"
+        ],
+        "relationship": "Origin of the lattice gauge-Higgs formulation formalized here.",
+        "priority_evidence": "1979 journal publication."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+        "title": "Lattice Yang-Mills foundations: gauge invariance and classical vacua of the Wilson action for unitary representations",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Adjacent credited pure-gauge ground on this track, distinguished in the novelty field.",
+        "priority_evidence": "Credited formal contribution on the Yang-Mills ledger."
+      }
+    ],
+    "discovery_basis": "We audited all 86 open and merged yang-mills PRs, the research tree (103 paths), the changelog and the contribution archive on 2026-12-14 and found matter coupling completely untouched: zero hits for higgs, matter, hopping, meson and gauge-higgs in titles, tree paths, changelog, archive and search API, while every credited and parked result on the track is pure gauge. pr-80 credited 300 for a finite gauge operator statement while pr-84 was rejected 0 with no gauge object; this statement contains link configurations, plaquette holonomies, gauge transformations and the matter field itself. Verified in exact Gaussian-rational arithmetic before proving: 42,919 counted checks, zero mismatches, on S3 gauge theory with the permutation representation on C^3 over a 4-link square lattice, all 1,296 gauge transformations for each of 3 link configurations, covering action invariance, holonomy conjugation, covariant-difference covariance, matter norms, dressed meson separation and the zero-action configuration. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gauge-higgs-matter-covariant-hopping-action.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/gauge-higgs-matter-covariant-hopping-action.json --lean. The selected theorem is GaugeHiggs.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The gauge-Higgs formulation is attributed above; no priority for it is claimed."
+  },
+  "limitations": "The representation rho is supplied through its defining properties (multiplicative, subtraction- and norm-preserving; anchor: S3 permutation representation on C^3), not constructed from a matrix representation, and E is a normed space, so no inner-product meson amplitude, only the dressed separation norm, is stated. Plaquettes are abstract link cycles with endpoint consistency, not a concrete 4D torus; the lattice is finite, with no Gibbs measure, phase diagram, screening or confinement statement, no continuum limit and no mass-gap estimate. Zero-action characterisation needs beta, kappa, lam > 0 and gives w(holonomy) = w(1), not flatness, unless w separates the identity."
+}
