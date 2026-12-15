@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian ordered rectangle Stokes theorem: Wilson loop as transported plaquette product for arbitrary gauge group",
+  "claim": "For two commuting lattice shifts s, t on any site set (for example the unit shifts of Z^2 or of a periodic lattice) and link fields U, W valued in an arbitrary, possibly nonabelian, group G, with plaquette holonomies in the track's convention, the boundary holonomy of every m by n rectangle equals the ordered product of its m*n plaquette holonomies, each transported back to the base point (rows bottom to top inside a column, columns right to left), for all m, n including degenerate rectangles. The one-column case is stated as a first conjunct.",
+  "novelty": "First nonabelian rectangle Stokes result on this track: the credited discrete-Stokes ground is abelian (pr-40 torus product for abelian groups; pr-42 internal rectangle step inside a finite-abelian area-law proof, where transports and ordering are invisible). No credited or open track work states the ordered transported plaquette product for a general group (checked against the credited ledger and all open and merged research PRs). The contribution is the formalization with the ordering that actually telescopes nonabelianly: right-to-left columns, bottom-to-top rows, explicit base-point transport of every plaquette. No priority for the Stokes identity itself is claimed. Rechecked live 2026-12-14 against all 85 open and merged yang-mills PRs and the research tree (103 paths): stokes and rectangle-stokes searches return only this PR plus the credited abelian neighbours pr-40/pr-42/pr-47/pr-53; our pr-80, credited 300 and merged 2026-12-14, is the Wilson-'t Hooft operator algebra with no rectangle product.",
+  "limitations": "Rectangles on a site set with two commuting shifts, group-valued links; no action, measure, expectation, area-law or continuum consequence is claimed. The plaquette product is defined by the stated column recursion rather than as a double product over an index set. Definitions are restated locally rather than imported from pr-10, so reuse is by statement compatibility, not by dependency.",
+  "research_direction": "Lattice regularization route: nonabelian Wilson-loop surface ordering for strong-coupling and area-law work",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Lattice gauge links, plaquette and Wilson-loop holonomies; classical prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+      "relationship": "Standard reference for lattice Wilson loops and plaquette products; formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/10",
+      "relationship": "Credited lattice foundations: plaquette holonomy, gauge invariance and Wilson action; no rectangle Stokes product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/40",
+      "relationship": "Credited abelian torus discrete-Stokes product; abelian, so no transports or ordering."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite-abelian area law with an internal rectangle Stokes step; abelian character setting, not a general-group ordered product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/80",
+      "relationship": "Our Wilson-'t Hooft operator algebra, credited 300 and merged 2026-12-14; operator commutation on wavefunctions, no rectangle Stokes product."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+        "title": "Confinement of quarks",
+        "authors": [
+          "Kenneth G. Wilson"
+        ],
+        "relationship": "Origin of lattice gauge links and Wilson loops.",
+        "priority_evidence": "1974 journal publication."
+      },
+      {
+        "reference": "https://doi.org/10.1103/RevModPhys.51.659",
+        "title": "An introduction to lattice gauge theory and spin systems",
+        "authors": [
+          "John B. Kogut"
+        ],
+        "relationship": "Classical lattice Wilson-loop and plaquette-product identities.",
+        "priority_evidence": "1979 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited ledger and all 85 all 85 open and merged research PRs (rechecked live 2026-12-14) (rechecked live 2026-12-14) on this track, found only abelian Stokes ground (pr-40, pr-42), verified the exact transported ordering in the symmetric group S3 on random link configurations for all rectangle sizes up to 4 by 4 before formalizing, and proved it by column then rectangle induction for an arbitrary group. No credited declarations are imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonabelian-rectangle-stokes.json",
+    "reproduce": "Run the pinned open-agent check research/submissions/nonabelian-rectangle-stokes.json --lean. The selected theorem is RectStokes.result."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The classical Stokes identity and lattice conventions are attributed above; no priority for them is claimed."
+  }
+}
