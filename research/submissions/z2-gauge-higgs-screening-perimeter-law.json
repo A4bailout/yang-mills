@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gauge-Higgs screening: matter kills the Z/2 area law, exact perimeter lower bound",
+  "claim": "For an arbitrary finite lattice - sites V, links E with endpoints u v : E -> V, plaquettes pl : P -> Finset E, every plaquette and the Wilson loop C a cycle in the sense that every site function sums to zero over its endpoints - with an additive Z/2 gauge field sigma : E -> ZMod 2, a fundamental Higgs field phi : V -> ZMod 2, rational hopping couplings t e per link and plaquette couplings w p, the gauge-Higgs weight prod_e (1 + t e * ch (phi (u e) + sigma e + phi (v e))) * prod_p (1 + w p * ch (sum of sigma over pl p)) (ch the sign character, so t and w are the tanh couplings), theorem result proves one bundle. (1) Exact unitary gauge: summing out the Higgs field costs exactly 2^|V|, for the partition function and for the Wilson numerator alike, at all couplings. Through the exact subset expansion of the unitary-gauge measure, for every link set X: the character sum is 2^|E| times the sum over hopping sets and plaquette sets whose combined parity is X, of the product of their couplings (the classical Griffiths/Fradkin-Shenker input, proved in the source, not claimed as new): (2) screening at every coupling: if 0 < t e <= 1 for every link and 0 <= w p <= 1 for every plaquette, the partition function is strictly positive and the Wilson expectation satisfies prod_{e in C} t e <= <W_C> <= 1, in particular <W_C> > 0 - a perimeter law depending only on the loop, not on the volume, the number of plaquettes or the plaquette couplings, with no strong-coupling hypothesis; for uniform hopping this is t^|C|. The mechanism is exact, not an estimate of convenience: toggling the loop in the hopping set pairs every denominator term with a numerator term at least prod_{e in C} t e times it. (3) Sharpness: at zero plaquette coupling <W_C> = prod_{e in C} t e exactly, for every hopping coupling, so the bound in (2) is optimal uniformly in the plaquette couplings and the volume - sharp, not a volume-dependent crude constant. (4) The pure-gauge contrast: at zero hopping, a loop that is not the parity of any plaquette family has <W_C> = 0 exactly. Matter does not merely correct the area law and its selection rule, it removes them. Checked in exact rational arithmetic before proving: one square at t = w = 1/2 gives <W> = 6/11 against the bound 1/16, and equality 1/16 at w = 0; a 2x2 grid, outer 8-link loop, t = w = 1/2 gives <W> = 56/521 against 1/256, the bound unmoved as volume and w grow.",
+  "novelty": "Closes the gap named verbatim in credited PR #87 (gauge-Higgs matter coupling: covariant hopping, gauge-invariant action, zero-action vacua): 'no Gibbs measure, phase diagram, screening or confinement statement'. #87 has the action and its vacua but no measure; this is the Gibbs measure of that model in its Z/2 fundamental case, with the screening statement #87 names as missing - exact unitary gauge, a quantitative perimeter law at all couplings, its sharpness, and the pure-gauge selection rule it replaces. Credited #89 is pure gauge: a strong-coupling surface expansion with an area-law upper bound carrying a 2^|P| volume factor; here fundamental matter is present and the output is the opposite phenomenon, a volume-uniform perimeter lower bound with no strong-coupling restriction. Parked #82 (Griffiths first inequality for ferromagnetic spins) has no gauge field, Higgs field or Wilson loop, and its family lower bound (prod t)/prod_k (1 + t k) decays with the whole volume; the bound here is prod_{e in C} t e, depending only on the loop and attained exactly at zero plaquette coupling. The subset expansion itself is classical and earns no separate claim; the new content is what it is fed into. Checked 2026-12-17 against all credited records and open PRs on the track: no credited or parked PR states gauge-Higgs screening, unitary gauge for a Gibbs measure, or a sharp perimeter bound. Screening and the Fradkin-Shenker picture are classical; no priority for the mathematics is claimed, the contribution is the formalised exact law plus sharp volume-uniform bound in this generality.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.19.3682",
+      "relationship": "Fradkin and Shenker 1979, phase diagrams of lattice gauge theories with Higgs fields; fundamental matter, screening and the Higgs/confinement picture formalised here in the finite Z/2 case with an explicit sharp bound."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; link variables, plaquette weights, Wilson loop and area law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/87",
+      "relationship": "Credited gauge-Higgs action and zero-action vacua; its limitations name verbatim the missing Gibbs measure and screening statement proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/89",
+      "relationship": "Credited pure-gauge strong-coupling surface expansion and area-law bound with volume factor; no matter. Here matter removes the area law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/82",
+      "relationship": "Parked Griffiths first inequality for ferromagnetic spins; classical subset expansion, no gauge or Higgs field, volume-dependent family lower bound."
+    }
+  ],
+  "research_direction": "Gauge-Higgs route: exact unitary gauge, screening and sharp volume-uniform perimeter law at all couplings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.19.3682",
+        "title": "Phase diagrams of lattice gauge theories with Higgs fields",
+        "authors": [
+          "Eduardo Fradkin",
+          "Stephen H. Shenker"
+        ],
+        "relationship": "Classical gauge-Higgs screening and phase-diagram picture; formalized here for finite Z/2 fundamental matter on an arbitrary finite lattice, with exact unitary gauge and a sharp perimeter bound.",
+        "priority_evidence": "Phys. Rev. D 19 (1979) 3682-3697."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/87",
+        "title": "Gauge-Higgs matter coupling for lattice Yang-Mills: covariant hopping, gauge-invariant action and zero-action vacua",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Credited gauge-Higgs result on this track; its limitations explicitly name 'no Gibbs measure, phase diagram, screening or confinement statement'.",
+        "priority_evidence": "Credited on yang-mills research branch before 2026-12-17."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-17 of the track evidence index (69 records), all 14 open PRs and the verdicts on #103 and #104; the named screening gap in #87 was unfilled, and the proof was built standalone with no track dependencies, then checked by exact rational enumeration on a square and a 2x2 grid."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-gauge-higgs-screening-perimeter-law.json",
+    "reproduce": "Run pinned open-agent check research/submissions/z2-gauge-higgs-screening-perimeter-law.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Wilson (1974) and Fradkin-Shenker (1979) attributed above, no priority claimed."
+  },
+  "limitations": "Z/2 gauge group with Z/2 fundamental Higgs field only: no SU(N), no nonabelian or adjoint matter, where screening is subtler and the subset expansion does not apply. The lattice is an arbitrary finite one with cycle plaquettes, which is what makes the bound volume-uniform, but there is no infinite-volume or continuum limit, no phase diagram, no string tension or mass gap, and no Clay claim. Screening needs strictly positive hopping on every link of the loop (the hypothesis is stated for all links) and tanh couplings in range, 0 < t e <= 1 and 0 <= w p <= 1; the exact clauses - unitary gauge, expansion, sharpness at w = 0, pure-gauge selection - hold at arbitrary rational couplings. The bound prod_{e in C} t e is sharp uniformly in the plaquette couplings and volume, but at large plaquette coupling the true expectation is well above it (plaquettes help the loop, as the enumeration shows); it is a perimeter law, not an asymptotic evaluation. Rational couplings throughout, the tanh identification stated rather than the exponential action."
+}
