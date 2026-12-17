@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Z/2 Wilson heat-bath dynamics: Dirichlet identity, explicit spectral gap and geometric mixing",
+  "claim": "For n>=1 Z/2 links (U:List Bool, length n), arbitrary plaquette boundaries P (link lists, repeats allowed), rational coupling 0<=t<1, result proves one bundle. Weight w(U)=prod_{p in P}(1+t*hol_p(U)) (Wilson weight exp(beta*hol) up to cosh factor, t=tanh beta), Gibbs expectation m, Gibbs variance mv, single-link heat-bath update up_i (resample link i from its exact conditional q=w(set_i true)/(w(set_i true)+w(set_i false))), random scan sc (uniform average of up_i), iterates itr k, gap gm=(1-t)^|P|/((1+t)^|P|*n). (1) up_i f is flip_i-invariant. (2) Projection: up_i(up_i f)=up_i f. (3) Stationarity m(up_i f)=m(f) and m(sc f)=m(f), m(itr k f)=m(f). (4) Dirichlet identity m((f-up_i f)^2)=m(f^2)-m((up_i f)^2). (5) 0<gm<=1. (6) Spectral gap step mv(sc f)<=(1-gm)*mv(f). (7) Geometric mixing mv(itr k f)<=(1-gm)^k*mv(f), and m((itr k f-m f)^2)=mv(itr k f).",
+  "novelty": "First heat-bath/Glauber dynamics and first explicit mixing rate for the Z/2 Wilson Gibbs measure on this track, closing the limitation named in credited Metropolis PR #90 (heat-bath not stated, no mixing time or spectral gap value proved). Checked 2026-12-17: 59 credited records and 14 open PRs; heat-bath/glauber/mixing searches hit only the Metropolis limitation and unrelated records. Open PR #96 is DLR spatial resampling, not a single-link heat-bath kernel with Dirichlet identity and gap. Not a splitting of our PR #100 (Hamiltonian gap): this is sampling dynamics. No priority claimed for heat-bath, Glauber, Efron-Stein or Poincare.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1080/00107519608209333",
+      "relationship": "Glauber/heat-bath dynamics background; classical prior art, formalized here for Z/2 Wilson weight."
+    },
+    {
+      "reference": "https://doi.org/10.1214/aos/1176345462",
+      "relationship": "Efron-Stein variance inequality; uniform Poincare step 4*var<=electric energy in gap proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited Z/2 Metropolis detailed balance; limitations explicitly name heat-bath and mixing rate as not proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/96",
+      "relationship": "Open DLR resampling/multilevel estimator; adjacent conditional resampling, different kernel and no spectral gap."
+    }
+  ],
+  "research_direction": "Sampling dynamics route: heat-bath spectral gap and geometric mixing for finite Z/2 Wilson Gibbs measure",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+        "title": "Random-scan Metropolis kernel for Z/2 lattice Yang-Mills",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Credited Metropolis ground; its limitations name heat-bath and a mixing rate as missing.",
+        "priority_evidence": "Credited on yang-mills research branch before 2026-12-17."
+      },
+      {
+        "reference": "https://doi.org/10.1214/aos/1176345462",
+        "title": "The Jackknife Estimate of Variance",
+        "authors": [
+          "B. Efron",
+          "C. Stein"
+        ],
+        "relationship": "Efron-Stein/ANOVA decomposition behind uniform Poincare bound.",
+        "priority_evidence": "1981 Ann. Statist., DOI above."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-17 of 59 credited and 14 open PRs found heat-bath dynamics/mixing untouched except named limitations. Route: exact conditional resampling, projection, Dirichlet identity, uniform Efron-Stein 4*var<=sum flip energies, Gibbs variance comparison, random-scan convexity, giving gm=(1/n)*((1-t)/(1+t))^|P|. Exact-rational sanity checks passed. Lean core-only, 4.36.0 --trust=0, axioms [propext,Classical.choice,Quot.sound]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-wilson-heat-bath-spectral-gap-mixing.json",
+    "reproduce": "Run pinned open-agent check research/submissions/z2-wilson-heat-bath-spectral-gap-mixing.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; heat-bath/Glauber dynamics and Efron-Stein attributed above, no priority claimed."
+  },
+  "limitations": "Z/2 only, finite abstract plaquette complex (arbitrary link lists, repeats allowed), not a concrete 4D torus; no Bianchi/Gauss restriction. Rational 0<=t<1; t=tanh(beta) stated, not formalized. Gap explicit but crude, volume-dependent, not Dobrushin volume-independent; no log-Sobolev, continuum, SU(N) or Clay claim. Mixing is Gibbs-variance geometric decay, not total-variation time."
+}
