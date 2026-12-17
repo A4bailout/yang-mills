@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact nonabelian 2D strip: plaquette independence and area decay",
+  "claim": "For an arbitrary finite group G (nonabelian allowed) and a concrete 1 x n strip of plaquettes - bottom links b : Fin n -> G, top links t : Fin n -> G, vertical links v : Fin (n+1) -> G, plaquette b i * v (i+1) * (t i)^-1 * (v i)^-1 based at its lower left corner, boundary holonomy H along the bottom, up the right side, back along the top and down the left side - with a rational class-function Wilson weight w i per plaquette (no positivity assumed for the exact clauses), theorem result proves one bundle. (1) Strip Stokes: H is the ordered product of the plaquettes transported to the origin (the strip case of the ordered Stokes identity, restated here as the input the measure computation needs, not claimed as new). (2) For fixed bottom and vertical links the transported plaquettes are a bijection of the top links, via the explicit per-plaquette equivalence with closed-form inverse in the source. (3) Exact boundary-holonomy law: for every rational observable F of H, with no invariance or class condition on F, the sum over all link configurations of the Wilson weight times F(H) equals |G|^(2n+1) times the sum over independent plaquette variables q of the product of w i (q i) times F of their ordered product. (4) The partition function factorises as |G|^(2n+1) * product over i of the total weight mass a i. (5) Area decay, unnormalised: if e i is any uniform lower bound for w i and F is mean-zero and bounded by 1, the weighted sum is at most |G|^(2n+1) * product over i of (a i - |G| * e i) in absolute value. (6) As an expectation, when every a i > 0, at most the product over i of (1 - |G| * e i / a i) - exponential in the area n at every positive coupling, with no strong-coupling hypothesis. (7) The boundary holonomy itself becomes uniform at that rate: for every h in G, |Prob(H = h) - 1/|G|| is at most the same product. The per-plaquette factor is the exact excess-mass contraction of the convolution, not a volume-dependent crude constant: checked by full enumeration for nonabelian S3 with w = 1 + 2*1_{1}, the exact law holds to the integer and at n = 2 the true maximal |Prob(H = h) - 1/6| is 0.0521 against the proved bound 0.0625.",
+  "novelty": "Closes the gap named verbatim in credited PR #42 (exact Wilson loops and area-law bound for finite ABELIAN 2D Yang-Mills on the torus): 'no non-abelian groups'. #42 and its infinite-volume sequel #47 are abelian character expansions; nothing on the track computes a nonabelian 2D Gibbs measure. Credited #77 proves ordered rectangle Stokes for an arbitrary group but has no measure, weight or estimate - clause (1) here is its strip case and earns no separate claim; the new content is what Stokes is fed into: the exact factorisation of the full link sum for an arbitrary, non-invariant boundary observable, the factorised partition function, and a quantitative area decay at all positive couplings, including the boundary holonomy becoming uniform. Credited #103 (finite-group Faddeev-Popov) is a tree gauge-fixing measure identity with fundamental-cycle weights and no plaquette action or estimate; here the plaquettes are concrete link plaquettes and the output is an exponential bound, not only an identity. Checked 2026-12-17 against all credited records and open PRs on the track: no credited or parked PR states nonabelian plaquette independence or boundary-holonomy decay. Two-dimensional exact solvability is classical (Migdal, Wilson, Witten); no priority for the mathematics is claimed, the contribution is the formalised exact law plus explicit decay factor in this generality.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; link variables, plaquette weights, area law. Migdal's 1975 recursion equations first solved such 2D models exactly."
+    },
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992); classical exact solvability of 2D Yang-Mills, here in finite-group lattice form with an explicit decay factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite abelian 2D area law on the torus; its limitations name the missing non-abelian case proved here on the strip."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/77",
+      "relationship": "Credited nonabelian ordered rectangle Stokes; geometric identity only, no Gibbs measure or estimate. The strip Stokes clause here is that input, not a new claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/103",
+      "relationship": "Credited finite-group Faddeev-Popov identity; tree gauge fixing with fundamental-cycle weights, no plaquette action and no quantitative bound."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: nonabelian plaquette independence, boundary holonomy law and all-coupling area decay",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solvability of two-dimensional Yang-Mills; formalized here for a finite, possibly nonabelian group on a lattice strip, with explicit convolution decay factor.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Migdal 1975 and Wilson 1974 earlier."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+        "title": "Exact Wilson loops and a finite-volume area-law bound for finite abelian 2D lattice Yang-Mills on the torus",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Credited abelian 2D result on this track; its limitations explicitly name 'no non-abelian groups'.",
+        "priority_evidence": "Credited on yang-mills research branch before 2026-12-17."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-17 of the track evidence index (68 records, 61 credited), all 14 open PRs and the verdict on #103; the named non-abelian gap in #42 was unfilled, and the proof was built standalone with no track dependencies, then checked by full S3 enumeration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonabelian-2d-strip-exact-area-decay.json",
+    "reproduce": "Run pinned open-agent check research/submissions/nonabelian-2d-strip-exact-area-decay.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Migdal, Wilson (1974) and Witten (1992) attributed above, no priority claimed."
+  },
+  "limitations": "A 1 x n strip with open boundary, not a rectangle or torus: the area is n plaquettes in a row, so this is the boundary-holonomy law of the strip rather than a two-parameter Wilson-loop area law, and the torus wrap-around of #42/#47 is not addressed. Finite group with counting measure only: no Haar measure on SU(N), no continuum or infinite-volume limit, no mass gap or Clay claim. The contraction factor 1 - |G| * e i / a i is the excess-mass (Doeblin) factor of the plaquette convolution - explicit, volume-independent and close to the truth in the S3 check, but not the sharp character-ratio eigenvalue, and it needs a strictly positive uniform lower bound e i to be below 1, so weights that vanish somewhere (e.g. hard constraints) get the exact law but no decay. Plaquette weights are class functions, the standard Wilson condition; the observable F is unrestricted. Rational weights and observables throughout."
+}
