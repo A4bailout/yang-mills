@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian transfer matrix: unique vacuum and exponential clustering",
+  "claim": "For an arbitrary finite spatial graph (sites S, links L with endpoints src, tgt), link configurations L -> G in an arbitrary finite group G, in particular nonabelian, a rational plaquette weight w that is a class function and inversion symmetric with 0 < e <= w g <= 1 for every g (the Wilson weight normalised to at most 1 has both properties, e its minimum), and a spatial half-weight a on a slice with 0 < h <= a U <= 1, the transfer kernel ker is a U * a V times the sum over all temporal links W : S -> G of the product over links of the temporal plaquette weights w (W (src l) * V l * (W (tgt l))^-1 * (U l)^-1). Theorem result proves one bundle, at every such coupling, with no strong-coupling hypothesis and no invariance assumed for any observable. (1) The kernel is trapped between explicit multiples of the number |G|^|S| of temporal-link configurations: h^2 * e^|L| * |G|^|S| <= ker U V <= |G|^|S| for every pair of slices. Both ends are attained in the S3 check below, so the ratio h^2 * e^|L| is the exact worst-case ratio of this kernel, not an estimate of convenience. (2) The kernel is symmetric, by inversion of the temporal links together with the class-function and inversion symmetry of w. (3) Its row sums give an explicit vacuum distribution vac: strictly positive, total mass exactly 1, and the normalised transfer operator preserves every vacuum expectation exactly. (4) Exponential clustering with an explicit rate: for every observable f with m <= f <= M, every number n of time steps and every two boundary slices U, V, the n-step expectations from U and from V differ by at most (1 - h^2 * e^|L|)^n * (M - m), and the n-step expectation from any slice is that close to the vacuum expectation of f. The boundary is forgotten exponentially in time, uniformly over slices and observables. (5) The vacuum is unique: every harmonic observable, op f = f, is constant. Checked in exact rational arithmetic before proving: S3, one site and one link, w = 1 at the identity and 1/2 elsewhere, a = 1, gives kernel values from exactly 3 to exactly 6 against the bounds 3 and 6, symmetric kernel, uniform vacuum, and oscillation of the identity indicator 1/7, 1/49, 1/343 after 1, 2, 3 steps against the proved rate 1/2 per step.",
+  "novelty": "Closes the gap named verbatim in credited PR #52 (nonabelian Osterwalder-Seiler: the Wilson bond kernel is positive definite and the finite-group transfer matrix is reflection positive): 'No spectral gap, no Perron-Frobenius uniqueness of the vacuum, no infinite-volume or continuum limit'. #52 proves positivity of this same temporal-plaquette transfer kernel and stops there; this is its spectral side - explicit vacuum, uniqueness, and exponential clustering at all couplings, for an arbitrary finite group and spatial graph. Credited #44/#48 are finite abelian character-field spectra, with a Fourier dominance hypothesis and no nonabelian group, vacuum distribution or clustering of arbitrary observables; here the group is general, the only hypotheses are strict positivity and the two standard symmetries of a Wilson plaquette weight, and the observable is arbitrary. Credited #100 is a Z/2 Kogut-Susskind Hamiltonian bound at strong coupling and #102 a Z/2 heat-bath sampler; this is neither a Hamiltonian nor a sampler, but the physical transfer matrix itself, nonabelian and at every coupling. A closed administrative attempt on this topic, #91, was invalid on a reference rule and never credited or judged; nothing is taken from it, the formulation here (sharp kernel ratio, explicit row-sum vacuum, boundary-independence and harmonic uniqueness in one bundle) is built standalone. Checked 2026-12-18 against all credited records and open PRs on the track: no credited or parked PR states a vacuum, uniqueness or clustering result for the nonabelian transfer matrix. Transfer matrices, Perron-Frobenius and Doeblin contraction are classical; no priority for the mathematics is claimed, the contribution is the formalised explicit vacuum and clustering law in this generality.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+      "relationship": "Osterwalder and Seiler 1978, gauge field theories on a lattice; reflection positivity and the transfer matrix whose vacuum and clustering are proved here for finite groups."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; link variables and plaquette weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+      "relationship": "Credited nonabelian Osterwalder-Seiler reflection positivity; its limitations name verbatim the missing spectral gap and Perron-Frobenius uniqueness of the vacuum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/48",
+      "relationship": "Credited finite-abelian girth spectral gap for character fields; abelian only, Fourier dominance hypothesis, no vacuum or clustering."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/91",
+      "relationship": "Closed administrative-invalid attempt on transfer-matrix uniqueness, never credited or judged; disclosed for completeness, nothing taken from it."
+    }
+  ],
+  "research_direction": "Transfer-matrix route: explicit vacuum, uniqueness and exponential clustering for the nonabelian finite-group Wilson kernel at all couplings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0003-4916(78)90039-8",
+        "title": "Gauge field theories on a lattice",
+        "authors": [
+          "Konrad Osterwalder",
+          "Erhard Seiler"
+        ],
+        "relationship": "Classical reflection positivity and transfer matrix for lattice gauge theory; the finite-group kernel here is that operator, with its vacuum and clustering formalised.",
+        "priority_evidence": "Annals of Physics 110 (1978) 440-471."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/52",
+        "title": "Nonabelian Osterwalder-Seiler: the Wilson bond kernel is positive definite for any unitary group, and the finite-group transfer matrix is reflection positive",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Credited reflection-positivity result on this track; its limitations explicitly name 'No spectral gap, no Perron-Frobenius uniqueness of the vacuum'.",
+        "priority_evidence": "Credited on yang-mills research branch before 2026-12-18."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of the track evidence index, all open PRs and the verdicts on #103, #104 and #105; the named vacuum-uniqueness gap in #52 was unfilled, and the proof was built standalone with no track dependencies, then checked by exact rational enumeration on S3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonabelian-transfer-vacuum-clustering.json",
+    "reproduce": "Run pinned open-agent check research/submissions/nonabelian-transfer-vacuum-clustering.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Wilson (1974) and Osterwalder-Seiler (1978) attributed above, no priority claimed."
+  },
+  "limitations": "Finite gauge group and finite spatial graph only: for SU(N) the Haar integrals over temporal links and slices are not constructed here, and there is no infinite-volume or continuum limit and no Clay mass-gap claim. The clustering rate 1 - h^2 * e^|L| per time step is the exact worst-case kernel ratio - both kernel bounds are attained - but as a rate it is the Doeblin rate of the whole slice, so it weakens as the spatial slice grows and is not a volume-uniform mass gap, a correlation length, or the true spectral gap (the S3 check shows the true contraction, 1/7 per step, is faster than the proved 1/2). Uniqueness is proved in harmonic form, every harmonic observable is constant, together with the explicit stationary vacuum; the unnormalised operator's Perron eigenvector and eigenvalue are not separately constructed. Spatial plaquettes enter through the half-weight a with stated positive bounds, as in credited #52, rather than being expanded plaquette by plaquette, and rational weights are used throughout, the Wilson identification stated rather than the exponential action."
+}
