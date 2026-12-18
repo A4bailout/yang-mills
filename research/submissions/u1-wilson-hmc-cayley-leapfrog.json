@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "U(1) Wilson HMC: Cayley leapfrog, reversibility, acceptance",
+  "claim": "Credited PR #90 formalizes random-scan Z/2 Metropolis and its limitations name hybrid Monte Carlo as not stated; #102 closes heat-bath and #111 overrelaxation on that list. HMC needs a continuous link and a conjugate momentum: here the link u is a unit vector in Q^2 (a rational point of U(1); every identity is a field identity), L any list of staples of the incident plaquettes (two in 2D, four in 3D, six in 4D), H the remaining plaquette holonomies, Wilson action -b*(sum_L Re(u*conj staple) + sum_H Re h), momentum p a scalar in u(1), exact circle force -b*det(sm L,u). One leapfrog step st is kick-drift-kick at stepsize h; the drift is the Cayley ([1/1] Pade) transform of the exponential, a rotation through ((1-a^2/4)/(1+a^2/4), a/(1+a^2/4)), so the link is exactly unitary after every step with no reunitarization at any stepsize. HM.result proves: (1) the drift is a unit rotation, identity at zero, inverted by negating its parameter, and moves the Wilson dot product and the force determinant by the exact rotation formulae; (2) a leapfrog step keeps the link on the unit circle and is exactly reversible - step, flip momentum, step, flip returns the start - so the flipped step tm is an involution of phase space; (3) exact squared link displacement a^2/(1+a^2/4) for drift parameter a, positive exactly when a is nonzero; (4) the Metropolis acceptance for tm against every positive phase-space weight (Gibbs factor times momentum factor included) lies in (0,1] and satisfies w x*ac x = w (tm x)*ac (tm x), the algebraic core of detailed balance for a deterministic involutive proposal; (5) at zero coupling or vanishing staple resultant the force vanishes, momentum is unchanged and total energy (kinetic plus Wilson) is conserved exactly; zero stepsize is the identity; staples from three unit links are unit; (6) six-staple witness, resultant (18/5,0): at b=25/36, h=1, ((3/5,4/5),2) goes to ((-7/25,24/25),-1/5), displacement 4/5, exact energies 1/2 before and 18/25 after, so the step is neither trivial nor energy-conserving in general and the acceptance test does real work. Classical mathematics (Duane-Kennedy-Pendleton-Roweth 1987; Neal 2011; Wilson 1974), formalized here; no priority claimed for HMC.",
+  "novelty": "First hybrid Monte Carlo / leapfrog statement on this track, closing the last sampler named in credited PR #90's limitations (systematic-scan sweeps, heat-bath, overrelaxation and hybrid Monte Carlo are not stated; heat-bath #102 and overrelaxation #111 since closed). Checked live 2026-12-18 after #111 merged: all 111 PR titles open and closed, the research branch submission list (69 records), and GitHub code search for leapfrog, hybrid Monte, Cayley, susceptibility and Creutz return zero. Adjacent work distinguished: #90 Z/2 Metropolis accept/reject flips with no momentum or Hamiltonian dynamics; #102 Z/2 heat-bath resampling; #111 deterministic energy-preserving reflection with acceptance ratio one - here the dynamics has a conjugate momentum, a stepsize, a genuine energy error (witness 1/2 to 18/25) and a nontrivial Metropolis acceptance, which none of them states. The Cayley drift is the content that makes exact unitarity rational: the exponential drift leaves Q^2, the [1/1] Pade drift does not and needs no reunitarization.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0370-2693(87)91197-X",
+      "relationship": "Duane, Kennedy, Pendleton and Roweth 1987, hybrid Monte Carlo; the leapfrog-plus-Metropolis sampler formalized here for a U(1) Wilson link."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1206.1901",
+      "relationship": "Neal, MCMC using Hamiltonian dynamics; reversibility and the acceptance test for involutive proposals."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; the plaquette action whose exact circle force drives the kicks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited Z/2 Metropolis; its limitations name hybrid Monte Carlo as not stated, the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/111",
+      "relationship": "Credited overrelaxation reflection, acceptance ratio one; no momentum, stepsize or energy error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 heat-bath; stochastic resampling, no Hamiltonian dynamics."
+    }
+  ],
+  "research_direction": "Sampling dynamics: hybrid Monte Carlo leapfrog complementing Metropolis (#90), heat-bath (#102) and overrelaxation (#111)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0370-2693(87)91197-X",
+        "title": "Hybrid Monte Carlo",
+        "authors": [
+          "S. Duane",
+          "A. D. Kennedy",
+          "B. J. Pendleton",
+          "D. Roweth"
+        ],
+        "relationship": "Classical HMC; here the exact rational Cayley leapfrog for a U(1) Wilson link with reversibility and acceptance symmetry.",
+        "priority_evidence": "Phys. Lett. B 195 (1987) 216-222."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1206.1901",
+        "title": "MCMC using Hamiltonian dynamics",
+        "authors": [
+          "Radford M. Neal"
+        ],
+        "relationship": "Leapfrog reversibility and Metropolis acceptance for Hamiltonian proposals.",
+        "priority_evidence": "arXiv:1206.1901, Handbook of Markov Chain Monte Carlo (2011)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+        "title": "Z/2 Metropolis Wilson detailed balance",
+        "authors": [
+          "yang-mills track"
+        ],
+        "relationship": "Credited record whose limitations name hybrid Monte Carlo missing.",
+        "priority_evidence": "Credited 2026-12 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 after #111 merged: all 111 PR titles, 69 research-branch submission records and code search show leapfrog/HMC/Cayley at zero; #90's limitations name hybrid Monte Carlo. The Cayley drift, exact displacement and six-staple witness energies were checked in exact rational arithmetic before formalising standalone in core Lean with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-hmc-cayley-leapfrog.json",
+    "reproduce": "Run pinned open-agent check research/submissions/u1-wilson-hmc-cayley-leapfrog.json --lean. Theorem HM.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Duane et al. (1987), Neal (2011) and Wilson (1974) attributed above, no priority claimed."
+  },
+  "limitations": "Single link with incident staples supplied as a list and the remaining plaquette holonomies supplied separately: staples are not constructed from a concrete periodic torus, and no multi-link trajectory over interacting links, momentum resampling or systematic sweep is stated - one leapfrog step and its acceptance are proved, trajectory composition is not. The drift is the Cayley [1/1] Pade transform, not the exponential; both are second-order and exactly unitary here, but no stepsize error bound, shadow Hamiltonian or acceptance-rate estimate is proved. Coordinates are rational points of the unit circle and the momentum is rational, so Haar-times-Gaussian measure stationarity is not formalized: what is proved is exact reversibility of the proposal and the pointwise acceptance symmetry against every positive weight, not volume preservation as a measure statement. U(1) only: SU(N) HMC with matrix momenta, pseudofermions, continuum limit and mass gap are not stated, and no mixing or autocorrelation claim is made."
+}
