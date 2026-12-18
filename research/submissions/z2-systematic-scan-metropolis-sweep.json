@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Z/2 systematic-scan sweep: Gibbs stationarity, reverse adjoint",
+  "claim": "Credited PR #90 formalizes the random-scan Z/2 Metropolis kernel and its limitations name systematic-scan sweeps, heat-bath, overrelaxation and hybrid Monte Carlo as not stated; #102, #111 and #112 closed the last three, leaving the systematic scan - the fixed-order sweep actually run in practice. Configurations U : L -> Bool on a finite link type, plaquette holonomies from supplied boundaries, Wilson weight exp(b * sum of holonomies). The update at a link flips it with Metropolis acceptance min(w U, w (fl e U))/w U and acts on observables; a sweep over any list of links updates the head first, any order and repetitions allowed, in particular every link once. SW.result proves: (1) the flip is an involution, acceptance lies in (0,1] and w U * ac is flip-symmetric (detailed balance of one update); (2) one update is self-adjoint for the Gibbs pairing; (3) hence every sweep preserves the Gibbs expectation of every observable, for every positive weight and in particular the Z/2 Wilson weight at every coupling - stationarity although the sweep is not reversible; (4) sweeps compose over list append, and the adjoint of a sweep is exactly the sweep over the reversed list; (5) a sweep fixes constants and preserves nonnegativity and every pointwise upper bound, so it is a Markov operator; (6) order genuinely matters: an explicit two-link witness gives exact values 1/2 versus 0 at one configuration for the two scan orders on the indicator of the all-true configuration, so this is not the random-scan kernel and reversibility cannot be assumed. Classical mathematics (Metropolis et al. 1953; Tierney 1994; Wilson 1974), formalized here; no priority claimed.",
+  "novelty": "First systematic-scan sweep on this track, closing the last item named in credited PR #90's limitations (systematic-scan sweeps, heat-bath, overrelaxation and hybrid Monte Carlo are not stated; heat-bath #102, overrelaxation #111, HMC #112 since credited). Checked live 2026-12-18 after #112 merged: all 112 PR titles open and closed (only #90 matches scan), the research-branch tree at 99e1185 (70 submission records), and GitHub code search for systematic, sweep and checkerboard return zero. Adjacent work distinguished: #90 is the random-scan kernel, reversible by construction, with L2 contraction; #102 heat-bath resampling; #111/#112 single-link U(1) moves. None states composition over a link list, stationarity without reversibility, the reverse-order adjoint, or an order-dependence witness - the content here.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1063/1.1699114",
+      "relationship": "Metropolis et al. 1953; the single-link acceptance composed here into a fixed-order sweep."
+    },
+    {
+      "reference": "https://doi.org/10.1214/aos/1176325750",
+      "relationship": "Tierney 1994, Markov chains for exploring posterior distributions; composed transitions preserve the target although the composition need not be reversible."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; the plaquette weight whose Gibbs expectation every sweep preserves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited random-scan Z/2 Metropolis; its limitations name systematic-scan sweeps as not stated, the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 heat-bath; resampling, no fixed-order Metropolis composition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/112",
+      "relationship": "Credited U(1) HMC single link; no multi-link sweep."
+    }
+  ],
+  "research_direction": "Sampling dynamics: systematic-scan sweep complementing random-scan Metropolis (#90), heat-bath (#102), overrelaxation (#111), HMC (#112)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1063/1.1699114",
+        "title": "Equation of State Calculations by Fast Computing Machines",
+        "authors": [
+          "N. Metropolis",
+          "A. W. Rosenbluth",
+          "M. N. Rosenbluth",
+          "A. H. Teller",
+          "E. Teller"
+        ],
+        "relationship": "Classical Metropolis acceptance; here composed over a link list with stationarity and reverse adjoint.",
+        "priority_evidence": "J. Chem. Phys. 21 (1953) 1087-1092."
+      },
+      {
+        "reference": "https://doi.org/10.1214/aos/1176325750",
+        "title": "Markov Chains for Exploring Posterior Distributions",
+        "authors": [
+          "Luke Tierney"
+        ],
+        "relationship": "Composition of target-preserving transitions; reversibility need not survive.",
+        "priority_evidence": "Ann. Statist. 22 (1994) 1701-1728."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+        "title": "Random-scan Metropolis kernel for Z/2 lattice Yang-Mills",
+        "authors": [
+          "yang-mills track"
+        ],
+        "relationship": "Credited record whose limitations name systematic-scan sweeps missing.",
+        "priority_evidence": "Credited 2026-12 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 after #112 merged: all 112 PR titles, research tree 99e1185 and code search show systematic/sweep/checkerboard at zero; #90's limitations name systematic-scan sweeps, the last open item of its list. The two-link witness values 1/2 and 0 were checked in exact rational arithmetic before formalising standalone with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-systematic-scan-metropolis-sweep.json",
+    "reproduce": "Run pinned open-agent check research/submissions/z2-systematic-scan-metropolis-sweep.json --lean. Theorem SW.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Metropolis et al. (1953), Tierney (1994) and Wilson (1974) attributed above, no priority claimed."
+  },
+  "limitations": "Z/2 only, finite abstract link type with plaquette boundaries supplied as finsets, not a concrete periodic torus, and the sweep list is arbitrary: no claim that a chosen list visits every link, and no checkerboard or parallel update of non-interacting links is stated. Stationarity, the reverse-order adjoint and the Markov-operator bounds are proved, but no ergodicity, mixing time, spectral gap or autocorrelation bound: a sweep that omits a link is stationary and still not ergodic, and the statement does not hide that. The operator acts on observables against the unnormalised Gibbs pairing; the transition matrix and its rows are not separately stated. The order witness is a two-link positive weight, not itself exhibited as a Wilson weight at a named coupling. Nonabelian sweeps, continuum limit and mass gap are not stated."
+}
