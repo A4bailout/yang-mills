@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Coulomb gauge and Gribov copies for Z/2 lattice gauge theory",
+  "claim": "For an arbitrary finite graph (sites V, links E with endpoints u, v; loops and parallel links allowed), Z/2 link configurations sigma : E -> ZMod 2 and gauge transformations phi : V -> ZMod 2 acting by sigma e |-> sigma e + phi (u e) + phi (v e), let ch be the sign character (ch 0 = 1, ch 1 = -1), cfun sigma the Coulomb functional, the sum over links of ch (sigma e), i.e. aligned links minus anti-aligned links, cross sigma S the cut sum of a region S of sites, the sum of ch (sigma e) over links with exactly one endpoint in S, divg sigma x the same sum at a single site x, and maxim sigma the statement that no gauge transformation increases cfun. Maximising cfun over a gauge orbit is the lattice Coulomb (Landau) gauge fixing used in practice. Theorem result proves one bundle. (1) Every gauge orbit has a maximiser tau, and every such maximiser satisfies the discrete Coulomb condition divg tau x >= 0 at every site. (2) A configuration is a maximiser in its orbit if and only if every cut sum is nonnegative: maxim tau holds exactly when cross tau S >= 0 for every region S. This cut-positive region is the finite Z/2 analogue of the fundamental modular region, characterised here exactly rather than only at single sites. (3) The exact change of the functional under any gauge transformation is minus twice the cut sum of the flipped region: cfun (act phi sigma) = cfun sigma - 2 * cross sigma {x | phi x = 1}, with no approximation. (4) Under strict cut positivity, cross sigma S > 0 for every region S whose cut is nonempty, any gauge transformation that does not change the functional is constant along every link, phi (u e) = phi (v e) for all e, so inside the strict region a second maximiser in the orbit can differ only by a transformation constant on each connected component of the graph. (5) |cfun sigma| <= |E|, and constant gauge transformations act trivially. (6) Gribov copies already occur at the global maximum on the frustrated triangle: sites and links both Fin 3, link e joining e to e + 1, configuration anti-aligned on one link, its orbit contains three distinct maximisers, all with cfun = 1 and divg >= 0 at every site, so Coulomb gauge fixing does not select a unique representative of the orbit even at the absolute maximum of the functional. Checked by exact enumeration before proving: the triangle orbit has 4 configurations of which exactly 3 are maximisers, and on 300 random small graphs (up to 5 sites, 7 links, loops allowed) the maximiser/cut equivalence and the exact change identity held in every case, with the strict positivity hypothesis of clause (4) satisfied in 157 of them, so no clause is vacuous.",
+  "novelty": "No credited or open submission on this track treats Coulomb/Landau gauge fixing, the Coulomb functional, or Gribov copies: checked 2026-12-18 against all 64 submission records on the research branch and all open PRs, the words coulomb, gribov and landau occur in none of them. Credited PR #103 (finite-group Faddeev-Popov) is the opposite phenomenon: exact tree gauge fixing, where the fixing fibre is counted exactly, and its limitations state explicitly 'no continuum, Gribov, mass-gap or Clay claim'; this is maximiser gauge fixing, where the representative is shown not to be unique, with the exact cut-sum characterisation of the maximisers and the exact functional-change identity. The near-flat gauge-fixing record fixes an explicit staircase gauge near flat configurations and bounds the distance to the Polyakov-loop corner; it has no functional, no maximiser, and no copies. Gribov copies and Coulomb gauge fixing are classical (Gribov 1978; Dell'Antonio-Zwanziger 1991 for the fundamental modular region picture); no priority for the mathematics is claimed. The contribution is the formalised finite Z/2 bundle: existence of maximisers with the discrete Coulomb condition, the exact fundamental-modular-region characterisation by all cut sums, strict-positivity uniqueness up to component-constant transformations, and three explicit copies at the global maximum of a frustrated orbit.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0550-3213(78)90175-X",
+      "relationship": "Gribov 1978, quantization of non-Abelian gauge theories; gauge fixing by a divergence condition does not select a unique representative, the copies formalised here in finite Z/2 form."
+    },
+    {
+      "reference": "https://doi.org/10.1007/BF02099494",
+      "relationship": "Dell'Antonio and Zwanziger 1991, every gauge orbit passes inside the Gribov horizon; absolute minima/maxima of the gauge-fixing functional on an orbit and the fundamental modular region, whose finite analogue is characterised exactly by cut sums here."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; link variables on a finite graph."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/103",
+      "relationship": "Credited finite-group Faddeev-Popov tree gauge-fixing identity; its limitations name the missing Gribov side, and its exact unique tree fixing is the opposite of maximiser non-uniqueness here."
+    }
+  ],
+  "research_direction": "Gauge-fixing route: Coulomb maximisers, cut-sum fundamental modular region, Gribov copies at the global maximum",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0550-3213(78)90175-X",
+        "title": "Quantization of non-Abelian gauge theories",
+        "authors": [
+          "Vladimir N. Gribov"
+        ],
+        "relationship": "Classical source of Gribov copies: a divergence gauge condition admits several gauge-equivalent solutions; here the copies are exhibited at the global maximum of the finite Coulomb functional.",
+        "priority_evidence": "Nuclear Physics B 139 (1978) 1-19."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF02099494",
+        "title": "Every gauge orbit passes inside the Gribov horizon",
+        "authors": [
+          "G. Dell'Antonio",
+          "D. Zwanziger"
+        ],
+        "relationship": "Absolute extremum of the gauge-fixing functional on each orbit and the fundamental modular region; the finite Z/2 maximiser region is characterised exactly by nonnegative cut sums here.",
+        "priority_evidence": "Communications in Mathematical Physics 138 (1991) 291-299."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of all 64 submission records on the research branch, all open PRs, and the verdicts on #103 to #106; coulomb/gribov/landau absent from every record, #103 limitations explicitly exclude Gribov, and the bundle was built standalone with no track dependencies, then checked by exact enumeration on the triangle and 300 random small graphs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-coulomb-gauge-gribov-copies.json",
+    "reproduce": "Run pinned open-agent check research/submissions/z2-coulomb-gauge-gribov-copies.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Gribov (1978) and Dell'Antonio-Zwanziger (1991) attributed above, no priority claimed."
+  },
+  "limitations": "Finite Z/2 gauge group on a finite graph only: the functional is the link sign count aligned minus anti-aligned, the discrete analogue of the trace functional, not the SU(N) Coulomb functional, and there is no Faddeev-Popov operator, Gribov horizon, ghost, continuum limit or mass-gap claim. Z/2 is abelian, so the copies here come from frustration and discreteness of the finite model, not from the nonabelian topology behind Gribov's original copies; the statement proved is exactly that even global-maximum Coulomb fixing fails to be unique in this finite setting. The discrete Coulomb condition is the inequality divg >= 0 at each site (a sum of link signs), not a vanishing divergence, and the exact characterisation needs all regions S, not single sites. Strict cut positivity in clause (4) is a strong hypothesis, false already on the frustrated triangle, which is precisely where the three copies live; uniqueness is concluded only up to transformations constant along every link. No measure, partition function or expectation is constructed."
+}
