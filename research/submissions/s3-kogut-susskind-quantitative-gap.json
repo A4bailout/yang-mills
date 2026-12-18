@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Nonabelian Kogut-Susskind gap: exact S3 electric splitting",
+  "claim": "The Kogut-Susskind Hamiltonian of the smallest nonabelian gauge group S3 (Fin 3 x Bool, concrete multiplication gm), in exactly the electric generating set anchored in credited PR #86: the three transpositions. n link variables, uniform average A, variance v; el the link-by-link Cayley electric Laplacian in the transpositions, e its Dirichlet energy; p the Wilson plaquette potential in the two-dimensional representation (a plaquette is a list of link indices, hol its ordered S3 holonomy, potential 1-chi/2: 0 at the identity, 1 on transpositions, 3/2 on 3-cycles); h = a*el + b*p, q its quadratic form. Theorem K3.result proves for every n, every plaquette list and every nonnegative rational couplings: (1) an explicit nonabelian witness; (2) the sharp electric Poincare inequality 6 v f <= e f for every wavefunction - the one-link Cayley graph is K(3,3), proved through the exact identity d1 = 6*variance + (even sum - odd sum)^2/6 and Efron-Stein, so the constant is the true electric gap, not a Doeblin or diameter bound; (3) the exact form identity A(f * h f) = q f; (4) 3 a v f <= q f; (5) 0 <= p <= 3|P|/2 and the constant trial energy b*A(p); (6) the two nontrivial electric sectors separately: a standard two-dimensional trial, mean zero, variance 1/3, e = 2, attaining the Poincare bound, with el f = 3 f pointwise; and the sign trial, unit, e = 12, q = 6a + b*A(p) exactly, with el f = 6 f pointwise - sign electric flux costs exactly twice the fundamental flux; (7) near-ground rigidity 3 a v(f0) <= b*A(p); (8) the quantitative orthogonal gap: a unit wavefunction orthogonal to a unit near-ground state has q(f) >= 3a - b*A(p), a separation of at least 3a - 2 b*A(p) above the constant trial, positive in strong coupling (since A(p) <= 3|P|/2, at least 3a - 3 b |P|, positive when b |P| < a). Checked numerically before proving: Poincare held with margin on random wavefunctions at n=1,2,3 and the K(3,3) edge structure was enumerated exactly, so no clause is vacuous.",
+  "novelty": "Closes the gap named verbatim in the limitations of credited PR #86 (finite-group Kogut-Susskind Hamiltonian, anchor: transpositions in S3): 'no quantitative gap bound is proved, and trivial kernel is finite-volume positivity, not a mass-gap estimate'. Here the anchor group itself gets the quantitative estimate: sharp electric gap, exact form identity, and an explicit orthogonal separation in strong coupling. The only earlier Hamiltonian gap on the track is the abelian Z/2 one (#100), where there is a single nontrivial sector and the one-link graph is a single edge; for S3 the Cayley graph is K(3,3), the sharp constant needs the even/odd identity above, and the spectrum splits - fundamental electric flux at eigenvalue 3, sign flux at exactly 6 - a genuinely nonabelian phenomenon with no abelian counterpart, both eigenfunctions exhibited pointwise. Credited #106 is the Euclidean transfer matrix with a volume-dependent Doeblin rate, #108 the 2D character spectrum; neither is a Hamiltonian gap. Checked 2026-12-18 against all 66 submission records and all open PRs: no record states a nonabelian Kogut-Susskind gap or an S3 electric spectrum. Kogut-Susskind Hamiltonians and strong-coupling gaps are classical (Kogut-Susskind 1975; Osterwalder-Seiler 1978); no priority for the mathematics is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind 1975, Hamiltonian formulation of lattice gauge theory; the electric Laplacian plus plaquette potential formalised here for S3."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; plaquette holonomy potential."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+      "relationship": "Credited finite-group Kogut-Susskind Hamiltonian, anchor transpositions in S3; its limitations name the missing quantitative gap bound closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/100",
+      "relationship": "Credited Z/2 Kogut-Susskind strong-coupling gap; abelian, one nontrivial sector, no electric splitting."
+    }
+  ],
+  "research_direction": "Hamiltonian route: nonabelian Kogut-Susskind quantitative gap and exact electric sector splitting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Classical Hamiltonian lattice gauge theory; here the S3 electric Laplacian, sharp Poincare constant and orthogonal gap in closed form.",
+        "priority_evidence": "Phys. Rev. D 11 (1975) 395-408."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/86",
+        "title": "Kogut-Susskind Hamiltonian for finite-group lattice Yang-Mills",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Credited Hamiltonian on this track; limitations name the quantitative gap as missing.",
+        "priority_evidence": "Credited 2026-12 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of all 66 submission records, all open PRs and the verdicts through #108; the quantitative-gap gap named in #86 was unfilled for any nonabelian group, the K(3,3) identity and sector eigenvalues were computed and checked numerically, then formalised standalone in core Lean with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/s3-kogut-susskind-quantitative-gap.json",
+    "reproduce": "Run pinned open-agent check research/submissions/s3-kogut-susskind-quantitative-gap.json --lean. Theorem K3.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Wilson (1974) and Kogut-Susskind (1975) attributed above, no priority claimed."
+  },
+  "limitations": "S3 only, finite volume: the electric term is the transposition Cayley Laplacian anchored in #86, not the Lie-algebra Casimir of SU(N), and plaquettes are abstract link-index lists with ordered holonomy, not a concrete 4D torus with sites and Bianchi identities; no Gauss-law physical-subspace restriction is formalised (the bounds hold for all wavefunctions, hence on any physical subspace, and the constant trial is gauge invariant, but the two sector trials are electric eigenfunctions, not claimed gauge invariant). The orthogonal separation is positive only in strong coupling and its magnetic term grows with the plaquette count, so this is a finite-volume quantitative gap, not a volume-uniform, infinite-volume, continuum or Clay mass-gap claim. Rational wavefunctions and couplings; the gap is stated variationally for a unit near-ground state. The electric constant and both sector eigenvalues are exact; the orthogonal separation is not claimed optimal at fixed complex."
+}
