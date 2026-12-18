@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Exact S3 2D spectrum: sharp string tensions, torus wrap-around",
+  "claim": "The smallest nonabelian gauge group S3, concretely ZMod 3 x Bool with explicit multiplication gm and inverse gi, and an arbitrary rational class-function plaquette Wilson weight: a at the identity, b on the three transpositions, c on the two 3-cycles. cv a b c n x is the total Wilson weight of n plaquettes whose ordered holonomy is x - by the exact boundary-holonomy law of credited PR #104, up to its free-link factor this is the law of the 1 x n strip boundary holonomy - and tor a b c n is the reduced torus partition function, one sixth of the sum of cv over the commutator of the two cycle holonomies. Theorem result proves, for every rational a, b, c and every area n, with no positivity or strong-coupling hypothesis in the exact clauses:  (1) an explicit nonabelian witness; (2) the pointwise closed form of the n-plaquette law on every conjugacy class through the three eigenvalues a+3b+2c, a-3b+2c and a-c - at the identity ((a+3b+2c)^n+(a-3b+2c)^n+4(a-c)^n)/6, on transpositions ((a+3b+2c)^n-(a-3b+2c)^n)/6, on 3-cycles ((a+3b+2c)^n+(a-3b+2c)^n-2(a-c)^n)/6; (3) the partition function (a+3b+2c)^n; (4) the sign-sector Wilson moment is exactly (a-3b+2c)^n and the two-dimensional trace moment exactly 2(a-c)^n, so the normalised Wilson expectations are the pure powers ((a-3b+2c)/(a+3b+2c))^n and ((a-c)/(a+3b+2c))^n whenever the partition function is nonzero: both string tensions are exact character ratios, not bounds; (5) the exact torus partition function (a+3b+2c)^n+(a-3b+2c)^n+(a-c)^n, whose last two terms are precisely the wrap-around corrections, one per nontrivial sector, with no approximation; (6) at every nonnegative weight both nontrivial eigenvalues are dominated in absolute value by the trivial one; (7) the fundamental weight a=4, b=1, c=1/2 has sharp rates 1/4 and 7/16 per plaquette in the two sectors, against the Doeblin factor 5/8 that the general strip bound gives at the same weight. Checked by exact enumeration before proving: the closed form and torus formula matched direct convolution and all 36 commutator pairs (18 identity, 9 and 9 the 3-cycles) for n=0..5, so no clause is vacuous.",
+  "novelty": "Closes the two gaps named verbatim in the limitations of credited PR #104 (exact nonabelian 2D strip): 'the torus wrap-around of #42/#47 is not addressed' and its contraction factor is 'the excess-mass (Doeblin) factor ... not the sharp character-ratio eigenvalue'. Here both are computed exactly for the smallest nonabelian group: the full three-eigenvalue spectrum, the sharp string tension in each nontrivial sector separately (the sign sector and the two-dimensional sector decay at different exact rates, a genuinely nonabelian phenomenon with no abelian counterpart), and the torus partition function as trivial term plus two explicit wrap-around corrections. Credited #42/#47 are abelian character expansions, where every sector is one-dimensional; #104 is the general finite-group strip law with a single Doeblin bound and no torus; no credited or open record on the track computes a nonabelian character spectrum, sector-by-sector string tensions, or a nonabelian torus partition function (checked 2026-12-18 against all 65 submission records and all open PRs). Character expansions of 2D gauge theory are classical (Migdal 1975; Witten 1992); no priority for the mathematics is claimed. The contribution is the formalised exact S3 spectrum with sharp rates and torus wrap-around, for arbitrary rational class weights and every area.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/hep-th/9204083",
+      "relationship": "Witten, Two dimensional gauge theories revisited (1992); classical character-expansion exact solvability of 2D Yang-Mills on surfaces including the torus."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; plaquette Wilson weights and the area law whose exact sector rates are computed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+      "relationship": "Credited exact nonabelian strip law; its limitations name the unaddressed torus wrap-around and the non-sharp Doeblin factor, both closed here for S3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/42",
+      "relationship": "Credited finite abelian 2D area law on the torus; one-dimensional sectors only, no nonabelian spectrum."
+    }
+  ],
+  "research_direction": "Exact two-dimensional route: nonabelian character spectrum, sharp sector string tensions, torus wrap-around",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/hep-th/9204083",
+        "title": "Two Dimensional Gauge Theories Revisited",
+        "authors": [
+          "Edward Witten"
+        ],
+        "relationship": "Classical exact solvability and character expansion of two-dimensional Yang-Mills; here the finite nonabelian S3 lattice spectrum and torus sum in closed form.",
+        "priority_evidence": "J. Geom. Phys. 9 (1992) 303-368; Migdal 1975 earlier."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/104",
+        "title": "Exact nonabelian 2D strip: plaquette independence and area decay",
+        "authors": [
+          "QdanF"
+        ],
+        "relationship": "Credited strip boundary-holonomy law on this track; limitations name torus wrap-around and sharp character ratio as missing.",
+        "priority_evidence": "Credited 2026-12-17 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of all 65 submission records, all open PRs and the verdicts on #104 to #107; the two named gaps in #104 were unfilled, the S3 spectrum was computed and checked by exact enumeration, then formalised standalone with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/s3-2d-exact-spectrum-torus.json",
+    "reproduce": "Run pinned open-agent check research/submissions/s3-2d-exact-spectrum-torus.json --lean. Theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Migdal, Wilson (1974) and Witten (1992) attributed above, no priority claimed."
+  },
+  "limitations": "S3 only, the smallest nonabelian group: the three-eigenvalue closed form is specific to its three conjugacy classes and does not state the general finite-group character formula, SU(N) Haar theory, or any continuum, infinite-volume or mass-gap claim. The formal objects are the n-plaquette holonomy convolution cv and the reduced torus sum over the two cycle holonomies; the link-level strip bijection is the credited PR #104 law cited, not re-proved here, and the corresponding link-level torus gauge fixing (maximal tree plus two cycle holonomies and plaquettes) is stated as interpretation, not formalised, so tor is the reduced partition function without its free-link and gauge-volume prefactors. Weights are rational class functions, the same for every plaquette; site-dependent weights keep the convolution but lose the pure powers. Two dimensions only: in d>=3 plaquettes are not independent and no such closed form is claimed."
+}
