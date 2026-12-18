@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "Gauge-invariant torelon and glueball states: exact Z/2 energies",
+  "claim": "For n Z/2 links, a mask m (Nat -> Bool) selects a loop and ch n m U is its Wilson-loop sign, the product of link signs over the mask; fl n s flips the links of a star mask s, and ov n m s is the overlap sign (-1) raised to the number of links common to m and s. Theorem TG.result proves, for plaquette masks P (each nonempty), star masks S, rational couplings a, b, a torelon mask m with ct n m = L links and a plaquette-loop mask k with ct n k = 4, both nonempty with nonempty symmetric difference, and ov n m s = ov n k s = 1 for every star s in S: (1) both loop states are gauge invariant, ch n m (fl n s U) = ch n m U and ch n k (fl n s U) = ch n k U for every s in S and every configuration U, and more generally flipping any mask t multiplies each state by exactly its overlap sign ov, so even overlap with every star - the closed-loop condition - is exactly the invariance criterion; (2) both states have mean zero and unit norm under the uniform average A, and they are mutually orthogonal; (3) they are exact electric eigenfunctions: el n (ch n m) = 2L * ch n m and el n (ch n k) = 8 * ch n k pointwise, where el is the link-flip electric Laplacian of credited PR #100; (4) with plaquette potential p = sum over P of (1 - holonomy sign), A(p) = |P| exactly, and the Kogut-Susskind quadratic form q of #100 gives exact energies q(ch n m) = 2aL + b|P| and q(ch n k) = 8a + b|P|, against q(constant) = b|P|: a winding torelon of length L costs exactly 2a(L - 4) more than a plaquette glueball, and 2aL resp. 8a above the constant trial; (5) explicit witnesses: the 4-link plaquette loop (value -1 on a one-link-flipped configuration, overlap sign 1 with its four corner stars) and the 6-link winding loop (overlap sign 1 with its six cycle stars), and the two are jointly realised disjointly, so no clause is vacuous.",
+  "novelty": "Closes the physical-excitation gap named in the limitations of credited PR #100 and #109: their exact electric trials are single-link / sector signs, explicitly 'not claimed gauge invariant' (#109) and 'no Gauss physical-subspace restriction formalized' (#100), so the track had a quantitative gap but no gauge-invariant excited state with an exact energy. Here the excitations themselves are physical: Wilson-loop states invariant under every star flip with even overlap, mutually orthogonal, exact electric eigenfunctions, with exact torelon-vs-glueball energy splitting 2a(L - 4). Credited #86 defines the finite-group Hamiltonian and its physical subspace but exhibits no excited state; credited Wilson-'t Hooft algebra preserves the physical subspace under a closedness condition but has no Hamiltonian or energies; open parked toric-code PR #93 is a stabilizer ground space, not Kogut-Susskind excitation energies. Checked 2026-12-18 against all 67 submission records and all 14 open PRs: torelon and glueball occur in no record, and no record states a gauge-invariant loop-state energy. Wilson loops, torelons and glueballs are classical (Wilson 1974; Kogut-Susskind 1975); no priority for the mathematics is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+      "relationship": "Kogut and Susskind 1975, Hamiltonian formulation of lattice gauge theory; the electric Laplacian plus plaquette potential whose loop-state energies are computed exactly here."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; Wilson-loop observables and plaquette holonomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/100",
+      "relationship": "Credited Z/2 Kogut-Susskind strong-coupling gap; its trial is a single-link sign and its limitations name the missing physical-subspace restriction closed here for loop states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/109",
+      "relationship": "Credited S3 Kogut-Susskind gap; its sector trials are explicitly not claimed gauge invariant, the gap this bundle fills on the Z/2 side."
+    }
+  ],
+  "research_direction": "Hamiltonian route: gauge-invariant Wilson-loop excitations (torelon/glueball) with exact Kogut-Susskind energies",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.11.395",
+        "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+        "authors": [
+          "John Kogut",
+          "Leonard Susskind"
+        ],
+        "relationship": "Classical Hamiltonian lattice gauge theory; here its physical loop excitations and exact energies in the Z/2 case.",
+        "priority_evidence": "Phys. Rev. D 11 (1975) 395-408."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/100",
+        "title": "Z/2 Kogut-Susskind strong-coupling gap",
+        "authors": [
+          "QdanF"
+        ],
+        "relationship": "Credited gap on this track; limitations name the missing gauge-invariant/physical trial states supplied here.",
+        "priority_evidence": "Credited 2026-12 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of all 67 submission records, all 14 open PRs and verdicts through #109 (credited 400, judge noting the electric trials are not established physical excitations); torelon/glueball absent from the ledger, character orthogonality and electric eigenvalues checked on explicit plaquette and winding masks, then formalised standalone in core Lean with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/z2-torelon-glueball-gauge-invariant-states.json",
+    "reproduce": "Run pinned open-agent check research/submissions/z2-torelon-glueball-gauge-invariant-states.json --lean. Theorem TG.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Wilson (1974) and Kogut-Susskind (1975) attributed above, no priority claimed."
+  },
+  "limitations": "Z/2 only, finite volume, abstract masks: links are indices 0..n-1, plaquettes and stars are supplied masks, and gauge invariance is proved for exactly those star flips whose overlap with the loop is even - the closed-loop condition is the hypothesis ov = 1, witnessed on a concrete plaquette and a concrete winding cycle, not derived from a site geometry with Bianchi identities. The magnetic term contributes the same b|P| to every loop state because the state squared is 1, so the splitting 2a(L - 4) is purely electric; no string-tension, confinement, volume-uniform, infinite-volume, continuum, SU(N) or Clay claim is made, and these trial energies are exact quadratic-form values, not a proof that the torelon or glueball is the lowest physical excitation. Rational wavefunctions and couplings."
+}
