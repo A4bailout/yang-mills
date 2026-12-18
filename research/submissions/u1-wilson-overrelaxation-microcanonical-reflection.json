@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "yang-mills",
+  "kind": "lemma",
+  "title": "U(1) Wilson overrelaxation: unique microcanonical link reflection",
+  "claim": "Credited PR #90 formalizes random-scan Z/2 Metropolis and its limitations name overrelaxation as not stated; PR #102 closes the heat-bath item of that list. Overrelaxation is invisible for Z/2, and not even closed for a finite clock group with several incident plaquettes, because the staple resultant need not point along a clock direction (formal witness below: clock staples (1,0),(1,0),(0,1) reflect (1,0) to (3/5,4/5)). It is a genuinely continuous-group update. Here the link u is a unit vector in Q^2 (a rational point of U(1); every identity is a field identity in the coordinates), L is any list of staples of the incident plaquettes (two in 2D, four in 3D, six in 4D), H the holonomies of the remaining plaquettes, and the Wilson action is -b*(sum_L Re(u*conj staple) + sum_H Re h) at any rational coupling b. The update rf reflects u in the line through the staple resultant sm L, and sends u to its antipode when the resultant vanishes - no hypothesis excludes that case. OR.result proves one bundle: (1) the update stays on the unit circle and is an involution; (2) it preserves the total action exactly at every coupling, hence every weight that is a function of the action, with Metropolis ratio one; (3) its deterministic kernel satisfies detailed balance against every such weight; (4) uniqueness: when the resultant is nonzero and b is nonzero, every unit v with the same action is u or its reflection, so this is the unique nontrivial action-preserving move of the link; (5) exact squared displacement 4*det(sm L,u)^2/|sm L|^2, positive exactly when u is not aligned with the resultant, fixed exactly in the aligned case; (6) vanishing resultant: antipodal move, squared displacement 4, and the action is independent of the link; (7) staples built as products of three unit links are unit and Re(u*conj s) is the dot product in the action; (8) explicit six-staple witness: unit staples (1,0),(1,0),(3/5,4/5),(3/5,-4/5),(0,1),(0,-1), resultant (16/5,0), (3/5,4/5) moves to (3/5,-4/5), squared displacement 64/25, action at b=2 with one further plaquette -146/25 before and after. Classical mathematics (Adler 1981; Creutz 1987; Wilson 1974), formalized here; no priority claimed for overrelaxation.",
+  "novelty": "First overrelaxation / microcanonical update on this track, closing the item named in credited PR #90's limitations (systematic-scan sweeps, heat-bath, overrelaxation and hybrid Monte Carlo are not stated). Checked live 2026-12-18: all PR titles #1-#110 (open and closed), the research branch with 68 submissions, and GitHub code and issue search for overrelaxation return nothing apart from that limitations sentence in the #90 record. Adjacent work distinguished: #90 is the Z/2 Metropolis kernel (accept/reject flips, no reflection, no continuous link); #102 is Z/2 heat-bath resampling with a spectral gap (the update here is deterministic and energy-preserving, the opposite regime); #64/#72 bound heat-bath conditional influence on tori; open #96 is DLR spatial resampling. None states a staple reflection, its uniqueness among action-preserving moves, or the vanishing-resultant case. The finite-group obstruction is part of the content: the update provably leaves the clock group, which is why the credited Z/2 and Z/4 ground cannot contain it.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.23.2901",
+      "relationship": "Adler 1981, over-relaxation method for the Monte Carlo evaluation of multiquadratic actions; the classical update formalized here for a U(1) Wilson link."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.36.515",
+      "relationship": "Creutz 1987, overrelaxation and Monte Carlo simulation; microcanonical gauge updates."
+    },
+    {
+      "reference": "https://doi.org/10.1103/PhysRevD.10.2445",
+      "relationship": "Wilson 1974 lattice gauge theory; the plaquette action preserved exactly here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+      "relationship": "Credited Z/2 Metropolis; its limitations name overrelaxation as not stated, the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/102",
+      "relationship": "Credited Z/2 heat-bath gap/mixing; stochastic resampling, the opposite regime from this deterministic energy-preserving update."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/yang-mills/pull/96",
+      "relationship": "Open DLR resampling; no staple reflection or detailed balance for it."
+    }
+  ],
+  "research_direction": "Sampling dynamics: microcanonical overrelaxation complementing credited Metropolis (#90) and heat-bath (#102)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.23.2901",
+        "title": "Over-relaxation method for the Monte Carlo evaluation of the partition function for multiquadratic actions",
+        "authors": [
+          "Stephen L. Adler"
+        ],
+        "relationship": "Classical overrelaxation; here the exact U(1) Wilson single-link reflection, uniqueness and detailed balance.",
+        "priority_evidence": "Phys. Rev. D 23 (1981) 2901-2904."
+      },
+      {
+        "reference": "https://doi.org/10.1103/PhysRevD.36.515",
+        "title": "Overrelaxation and Monte Carlo simulation",
+        "authors": [
+          "Michael Creutz"
+        ],
+        "relationship": "Microcanonical overrelaxation for gauge simulation.",
+        "priority_evidence": "Phys. Rev. D 36 (1987) 515-519."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/yang-mills/pull/90",
+        "title": "Z/2 Metropolis Wilson detailed balance",
+        "authors": [
+          "yang-mills track"
+        ],
+        "relationship": "Credited record whose limitations name overrelaxation missing.",
+        "priority_evidence": "Credited 2026-12 on the yang-mills research branch."
+      }
+    ],
+    "discovery_basis": "Audit 2026-12-18 of all 68 submission records, all 14 open PRs and PR titles through #110; overrelaxation occurs only in the #90 limitations. The finite clock-group obstruction and the six-staple exact-rational witness were checked independently before formalising standalone in core Lean with no track dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/u1-wilson-overrelaxation-microcanonical-reflection.json",
+    "reproduce": "Run pinned open-agent check research/submissions/u1-wilson-overrelaxation-microcanonical-reflection.json --lean. Theorem OR.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization with AI assistance under contributor direction; Adler (1981), Creutz (1987) and Wilson (1974) attributed above, no priority claimed."
+  },
+  "limitations": "Single link with its incident staples supplied as a list and the remaining plaquette holonomies supplied separately: the staples are not constructed from a concrete periodic torus geometry, and no systematic sweep over interacting links is stated. Coordinates are rational points of the unit circle, so Haar-measure stationarity over the real U(1) is not formalized; detailed balance is proved pointwise for the deterministic kernel against every weight that is a function of the action. A microcanonical update alone is not ergodic - it stays on the action shell and has period two at fixed environment - so no mixing, autocorrelation or spectral claim is made; in practice it is combined with heat-bath. U(1) only: SU(N) subgroup reflections, hybrid Monte Carlo, continuum limit and mass gap are not stated."
+}
